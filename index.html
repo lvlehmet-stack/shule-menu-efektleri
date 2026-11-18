@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Shule Menü Efektleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Düzen: üstte kısa başlık + kontrol şeridi; altında sitenin açılır menüsünü birebir taklit eden beyaz paneller (referans + 7 örnek). */
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+:root {
+  /* sunum sayfası */
+  --bg: #f2efee;
+  --fg: #1b1718;
+  --muted: #6b6264;
+  --line: #d9d2d1;
+  --accent: #991a21;
+  --field: #ffffff;
+  /* site paneli: iki temada da sitedeki gibi beyaz kalır */
+  --red: #991a21;
+  --red-faint: rgba(153, 26, 33, .16);
+  --on-red: #ffffff;
+  --site-bg: #ffffff;
+  --site-fg: #0a0909;
+  --site-soft: #5f5a5b;
+  --shadow: 0 1px 2px rgba(20, 10, 12, .06), 0 14px 32px -18px rgba(20, 10, 12, .28);
+  --f-ui: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151213; --fg: #eee8e8; --muted: #a69d9e; --line: #322b2c; --accent: #e2666d; --field: #1e1a1b;
+    --shadow: 0 0 0 1px #2a2425, 0 14px 32px -18px rgba(0, 0, 0, .7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151213; --fg: #eee8e8; --muted: #a69d9e; --line: #322b2c; --accent: #e2666d; --field: #1e1a1b;
+  --shadow: 0 0 0 1px #2a2425, 0 14px 32px -18px rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--fg); font-family: var(--f-ui); font-size: 15px; line-height: 1.5; }
+
+.wrap {
+  max-width: 1360px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 56px;
+}
+
+/* --- başlık --- */
+.intro { display: grid; gap: 10px; max-width: 62ch; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.12; font-weight: 500; letter-spacing: -.012em; margin: 0; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); font-size: 16px; }
+
+/* --- kontroller --- */
+.controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 14px; margin-top: 24px; }
+.field { display: grid; gap: 5px; flex: 1 1 200px; max-width: 280px; }
+.field label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.field input {
+  font: 500 15px/1.2 var(--f-ui); color: var(--fg); background: var(--field);
+  border: 1px solid var(--line); border-radius: 3px; padding: 11px 12px; width: 100%; box-sizing: border-box;
+}
+.btn {
+  font: 600 13px/1 var(--f-ui); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--fg); background: transparent; border: 1px solid var(--fg); border-radius: 3px;
+  padding: 13px 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 9px;
+}
+.btn .ico { width: 10px; height: 10px; display: inline-block; border-left: 3px solid currentColor; border-right: 3px solid currentColor; box-sizing: border-box; }
+.durdu .btn .ico { border-left: 10px solid currentColor; border-right: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; width: 0; height: 0; }
+.field input:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hint { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--muted); }
+
+/* --- ızgara --- */
+.grid { display: grid; grid-template-columns: 1fr; gap: 34px 22px; margin-top: 32px; }
+@media (min-width: 680px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1320px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.card { margin: 0; display: grid; gap: 14px; align-content: start; min-width: 0; }
+
+/* --- sitenin menü paneli --- */
+.panel { background: var(--site-bg); color: var(--site-fg); box-shadow: var(--shadow); border-radius: 2px; padding-block: 14px 20px; overflow: hidden; }
+.panel .top { display: flex; align-items: center; gap: 8px; padding: 0 22px 14px; font-size: 12px; font-weight: 500; color: var(--site-soft); }
+.panel .top .x { font-size: 15px; line-height: 1; color: var(--site-fg); }
+.menu { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.row {
+  display: flex; align-items: center; height: 40px; padding: 0 22px;
+  font-weight: 600; font-size: 15px; letter-spacing: .7px; text-transform: uppercase; white-space: nowrap;
+}
+
+/* --- caption --- */
+.cap { display: grid; gap: 6px; }
+.cap-head { display: flex; align-items: baseline; gap: 10px; }
+.no { font-size: 22px; font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1; min-width: 14px; }
+.cap h2 { font-size: 17px; font-weight: 600; margin: 0; line-height: 1.25; flex: 1; min-width: 0; }
+.cap p { margin: 0; font-size: 14px; color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px !important; letter-spacing: .03em; }
+.meter { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.meter > span { display: inline-flex; gap: 3px; }
+.meter i { width: 10px; height: 4px; background: var(--line); display: block; }
+.meter i.on { background: var(--accent); }
+.ref .no { color: var(--muted); }
+
+.foot { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; max-width: 78ch; display: grid; gap: 6px; }
+.foot p { margin: 0; }
+.sw { display: inline-block; width: 10px; height: 10px; background: var(--red); vertical-align: -1px; margin-right: 4px; }
+
+/* ================= EFEKTLER (yalnız .yeni satırlar) ================= */
+
+/* 1 · Kayan kırmızı çizgi: 2 sn'de bir sağa kayar, soldan geri gelir */
+.fx-line .yeni .t { position: relative; display: inline-block; overflow: hidden; padding-bottom: 6px; margin-bottom: -6px; }
+.fx-line .yeni .t::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--red);
+  animation: fxSlide 2s ease-in-out infinite;
+}
+@keyframes fxSlide {
+  0%, 50% { transform: translateX(0); }
+  75% { transform: translateX(101%); }
+  75.01% { transform: translateX(-101%); }
+  100% { transform: translateX(0); }
+}
+
+/* 2 · Nefes alan yazı: harf aralığı açılıp kapanır */
+.fx-breathe .yeni .t { animation: fxBreathe 3.4s ease-in-out infinite; }
+@keyframes fxBreathe { 0%, 100% { letter-spacing: .7px; } 50% { letter-spacing: 2.8px; } }
+
+/* 3 · Kırmızı ışıltı: kırmızı yazı, üzerinden ışık geçer */
+.fx-shine .yeni .t {
+  color: var(--red);
+  background: linear-gradient(100deg, var(--red) 0 42%, #f4c2c5 50%, var(--red) 58% 100%);
+  background-size: 300% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: fxShine 3s linear infinite;
+}
+@keyframes fxShine { 0% { background-position: 100% 0; } 38%, 100% { background-position: 0 0; } }
+
+/* 4 · Nabız noktası */
+.dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-left: 12px; flex: none; }
+.dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--red); animation: fxRing 1.8s ease-out infinite; }
+@keyframes fxRing { 0% { transform: scale(1); opacity: .5; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
+
+/* 5 · Dolaşan çerçeve */
+.fx-trace .yeni .t { position: relative; display: inline-block; padding: 7px 12px 6px; margin-left: -12px; }
+.fx-trace .yeni .t::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--red-faint); border-radius: 3px; }
+.fx-trace .yeni .t::before {
+  content: ""; position: absolute; inset: 0; border-radius: 3px; padding: 1.5px;
+  background: conic-gradient(from var(--ang), transparent 0 62%, var(--red) 88%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: fxTrace 2.6s linear infinite;
+}
+@keyframes fxTrace { to { --ang: 360deg; } }
+
+/* 6 · Harf dalgası */
+.fx-wave .yeni .l { display: inline-block; white-space: pre; animation: fxWave 3s ease-in-out infinite; animation-delay: calc(var(--i) * 55ms); }
+@keyframes fxWave {
+  0%, 24%, 100% { transform: translateY(0); color: var(--site-fg); }
+  12% { transform: translateY(-4px); color: var(--red); }
+}
+
+/* 7 · Parlayan rozet */
+.badge {
+  position: relative; overflow: hidden; display: inline-block; margin-left: 10px; flex: none;
+  padding: 3px 7px 2px; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; line-height: 1.3;
+  background: var(--red); color: var(--on-red); border-radius: 2px;
+}
+.badge::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .6), transparent);
+  transform: translateX(-130%) skewX(-20deg);
+  animation: fxBadge 2.5s ease-in-out infinite;
+}
+@keyframes fxBadge { 0%, 55% { transform: translateX(-130%) skewX(-20deg); } 85%, 100% { transform: translateX(320%) skewX(-20deg); } }
+
+/* durdur */
+.durdu .panel *, .durdu .panel *::before, .durdu .panel *::after { animation-play-state: paused !important; }
+</style>
+<style>
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap" lang="tr">
+  <header class="intro">
+    <p class="eyebrow">shulebags.com · Açılır menü</p>
+    <h1>Yeni iki menü için efekt önerileri</h1>
+    <p class="lead">Her örnekte efekt yalnızca eklenecek iki satırda; diğer menüler sitedeki gibi kalır. Beğendiğiniz örneğin numarasını söylemeniz yeterli.</p>
+  </header>
+
+  <div class="controls">
+    <div class="field">
+      <label for="ad1">1. yeni menü</label>
+      <input id="ad1" type="text" maxlength="22" value="Tek Fiyat" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="ad2">2. yeni menü</label>
+      <input id="ad2" type="text" maxlength="22" value="Kampanyalı Ürünler" autocomplete="off">
+    </div>
+    <button class="btn" id="oynat" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span id="oynatYazi">Efektleri durdur</span></button>
+    <p class="hint" id="ipucu">Menü adlarını değiştirirseniz bütün örneklerde güncellenir.</p>
+  </div>
+
+  <section class="grid" id="izgara" aria-label="Menü efekt örnekleri"></section>
+
+  <footer class="foot">
+    <p><span class="sw" aria-hidden="true"></span>Renk: Shule kırmızısı (#991a21). Sitede menü kendi yazı tipiyle görünür; buradaki yazı tipi ona yakın bir benzeridir.</p>
+    <p>Efektlerin hepsi hafif kodla yapılır, sayfa açılış hızını etkilemez. Seçilen örneğin hızı ve rengi isteğe göre ayarlanabilir.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var ORNEKLER = [
+    { cls: "fx-none", no: "–", ad: "Şu anki menü", ref: true,
+      acik: "Karşılaştırma için: yeni iki satır, diğer menülerle aynı görünümde.", tempo: "Efekt yok" },
+    { cls: "fx-line", no: "1", ad: "Kayan kırmızı çizgi", seviye: 2,
+      acik: "Altında ince kırmızı çizgi; 2 saniyede bir sağa kayıp soldan geri gelir.", tempo: "2 sn'de bir" },
+    { cls: "fx-breathe", no: "2", ad: "Nefes alan yazı", seviye: 1,
+      acik: "Harf aralığı yavaşça açılıp kapanır. Renk değişmez, en sakin seçenek.", tempo: "3,4 sn'de bir" },
+    { cls: "fx-shine", no: "3", ad: "Kırmızı ışıltı", seviye: 2,
+      acik: "Yazı Shule kırmızısı; üzerinden ara ara ince bir ışık geçer.", tempo: "3 sn'de bir" },
+    { cls: "fx-dot", no: "4", ad: "Nabız noktası", seviye: 2, ek: "dot",
+      acik: "Yazının yanında atan küçük kırmızı nokta. Yazının kendisi değişmez.", tempo: "1,8 sn'de bir" },
+    { cls: "fx-trace", no: "5", ad: "Dolaşan çerçeve", seviye: 3,
+      acik: "Yazının çevresinde kırmızı bir çizgi sürekli tur atar.", tempo: "2,6 sn'de bir tur" },
+    { cls: "fx-wave", no: "6", ad: "Harf dalgası", seviye: 2, harf: true,
+      acik: "Harfler sırayla hafifçe kalkar ve kızarır, sonra durulur.", tempo: "3 sn'de bir" },
+    { cls: "fx-badge", no: "7", ad: "Parlayan rozet", seviye: 3, ek: "badge",
+      acik: "Yanında kırmızı “Yeni” etiketi; üzerinden ara ara ışık geçer.", tempo: "2,5 sn'de bir" }
+  ];
+  var SEVIYE = ["", "Az", "Orta", "Yüksek"];
+  var VARSAYILAN = ["Tek Fiyat", "Kampanyalı Ürünler"];
+  var DIGER_ONCE = ["Yeni Gelenler 🔥"];
+  var DIGER_SONRA = ["Çok Satanlar", "Omuz Çantası", "Baget Çanta"];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function normalSatir(ad) {
+    var li = el("li");
+    li.appendChild(el("span", "row", ad));
+    return li;
+  }
+
+  function kart(o) {
+    var fig = el("figure", "card" + (o.ref ? " ref" : ""));
+    var panel = el("div", "panel " + o.cls);
+    panel.setAttribute("aria-hidden", "true");
+    var top = el("div", "top");
+    top.appendChild(el("span", "x", "✕"));
+    top.appendChild(document.createTextNode("Kapat"));
+    panel.appendChild(top);
+
+    var ul = el("ul", "menu");
+    DIGER_ONCE.forEach(function (a) { ul.appendChild(normalSatir(a)); });
+    [1, 2].forEach(function (n) {
+      var li = el("li", o.ref ? "" : "yeni");
+      var row = el("span", "row");
+      var t = el("span", "t");
+      t.setAttribute("data-ad", n);
+      if (o.harf) t.setAttribute("data-harf", "1");
+      row.appendChild(t);
+      if (o.ek === "dot") row.appendChild(el("span", "dot"));
+      if (o.ek === "badge") row.appendChild(el("span", "badge", "Yeni"));
+      li.appendChild(row);
+      ul.appendChild(li);
+    });
+    DIGER_SONRA.forEach(function (a) { ul.appendChild(normalSatir(a)); });
+    panel.appendChild(ul);
+    fig.appendChild(panel);
+
+    var cap = el("figcaption", "cap");
+    var head = el("div", "cap-head");
+    head.appendChild(el("span", "no", o.no));
+    head.appendChild(el("h2", null, o.ad));
+    if (o.seviye) {
+      var m = el("span", "meter");
+      m.setAttribute("aria-label", "Dikkat çekme: " + SEVIYE[o.seviye]);
+      m.appendChild(document.createTextNode(SEVIYE[o.seviye]));
+      var bars = el("span");
+      bars.setAttribute("aria-hidden", "true");
+      for (var i = 1; i <= 3; i++) bars.appendChild(el("i", i <= o.seviye ? "on" : ""));
+      m.appendChild(bars);
+      head.appendChild(m);
+    }
+    cap.appendChild(head);
+    cap.appendChild(el("p", null, o.acik));
+    var meta = el("p", "meta");
+    meta.appendChild(el("span", null, o.tempo));
+    cap.appendChild(meta);
+    fig.appendChild(cap);
+    return fig;
+  }
+
+  var izgara = document.getElementById("izgara");
+  ORNEKLER.forEach(function (o) { izgara.appendChild(kart(o)); });
+
+  function yaz(t, metin) {
+    t.textContent = "";
+    if (t.getAttribute("data-harf")) {
+      Array.prototype.forEach.call(metin, function (ch, i) {
+        var s = el("span", "l", ch);
+        s.style.setProperty("--i", i);
+        t.appendChild(s);
+      });
+    } else {
+      t.textContent = metin;
+    }
+  }
+
+  var girdiler = [document.getElementById("ad1"), document.getElementById("ad2")];
+  try {
+    var kayit = JSON.parse(localStorage.getItem("shuleMenuAdlari2") || "null");
+    if (kayit && kayit.length === 2) { girdiler[0].value = kayit[0]; girdiler[1].value = kayit[1]; }
+  } catch (e) {}
+
+  function guncelle() {
+    var adlar = girdiler.map(function (g, i) { return g.value.trim() || VARSAYILAN[i]; });
+    document.querySelectorAll(".t[data-ad]").forEach(function (t) {
+      yaz(t, adlar[+t.getAttribute("data-ad") - 1]);
+    });
+    try { localStorage.setItem("shuleMenuAdlari2", JSON.stringify(girdiler.map(function (g) { return g.value; }))); } catch (e) {}
+  }
+  girdiler.forEach(function (g) { g.addEventListener("input", guncelle); });
+  guncelle();
+
+  var kok = document.documentElement;
+  var btn = document.getElementById("oynat");
+  var btnYazi = document.getElementById("oynatYazi");
+  function durum(durdu) {
+    kok.classList.toggle("durdu", durdu);
+    btn.setAttribute("aria-pressed", durdu ? "true" : "false");
+    btnYazi.textContent = durdu ? "Efektleri oynat" : "Efektleri durdur";
+  }
+  btn.addEventListener("click", function () { durum(!kok.classList.contains("durdu")); });
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    durum(true);
+    document.getElementById("ipucu").textContent = "Cihazınızda hareket azaltma açık. Efektleri görmek için “Efektleri oynat”a dokunun.";
+  }
+})();
+</script>
+</body>
+</html>
