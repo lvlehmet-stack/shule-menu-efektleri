@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Tek Fiyat Menü Efektleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Düzen: üstte başlık + kontroller, yanında sitedeki bugünkü menü; altında Tek Fiyat için 6 örnek. Yeni Gelenler satırına listeden seçilen efekt uygulanır, iki satır birlikte görülür. */
+:root {
+  /* sunum sayfası */
+  --bg: #f2efee;
+  --fg: #1b1718;
+  --muted: #6b6264;
+  --line: #d9d2d1;
+  --accent: #991a21;
+  --field: #ffffff;
+  /* site paneli: iki temada da sitedeki gibi beyaz kalır */
+  --red: #991a21;
+  --red-soft: rgba(153, 26, 33, .17);
+  --on-red: #ffffff;
+  --site-bg: #ffffff;
+  --site-fg: #0a0909;
+  --site-soft: #5f5a5b;
+  --flame-glow: rgba(255, 106, 0, .55);
+  --shadow: 0 1px 2px rgba(20, 10, 12, .06), 0 14px 32px -18px rgba(20, 10, 12, .28);
+  --f-ui: "Work Sans", "Helvetica Neue", Arial, sans-serif, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji";
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151213; --fg: #eee8e8; --muted: #a69d9e; --line: #322b2c; --accent: #e2666d; --field: #1e1a1b;
+    --shadow: 0 0 0 1px #2a2425, 0 14px 32px -18px rgba(0, 0, 0, .7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151213; --fg: #eee8e8; --muted: #a69d9e; --line: #322b2c; --accent: #e2666d; --field: #1e1a1b;
+  --shadow: 0 0 0 1px #2a2425, 0 14px 32px -18px rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--fg); font-family: var(--f-ui); font-size: 15px; line-height: 1.5; }
+
+.wrap {
+  max-width: 1200px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 56px;
+}
+
+/* --- üst bölüm --- */
+.ust { display: grid; gap: 28px; }
+@media (min-width: 900px) { .ust { grid-template-columns: minmax(0, 1fr) 330px; align-items: end; gap: 40px; } }
+.intro { display: grid; gap: 10px; max-width: 62ch; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.12; font-weight: 500; letter-spacing: -.012em; margin: 0; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); font-size: 16px; }
+
+/* --- kontroller --- */
+.controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 14px; margin-top: 22px; }
+.field { display: grid; gap: 5px; flex: 1 1 170px; max-width: 230px; }
+.field.genis { max-width: 300px; flex-basis: 240px; }
+.field label { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.field input[type="text"], .field select {
+  font: 500 15px/1.2 var(--f-ui); color: var(--fg); background: var(--field);
+  border: 1px solid var(--line); border-radius: 3px; padding: 11px 12px; width: 100%; box-sizing: border-box;
+}
+.btn {
+  font: 600 13px/1 var(--f-ui); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--fg); background: transparent; border: 1px solid var(--fg); border-radius: 3px;
+  padding: 13px 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 9px;
+}
+.btn .ico { width: 10px; height: 10px; display: inline-block; border-left: 3px solid currentColor; border-right: 3px solid currentColor; box-sizing: border-box; }
+.durdu .btn .ico { border-left: 10px solid currentColor; border-right: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; width: 0; height: 0; }
+.field input:focus-visible, .field select:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hint { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--muted); }
+
+/* --- ızgara --- */
+.grid { display: grid; grid-template-columns: 1fr; gap: 34px 24px; margin-top: 40px; }
+@media (min-width: 680px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.card { margin: 0; display: grid; gap: 14px; align-content: start; min-width: 0; }
+
+/* --- sitenin menü paneli --- */
+.panel { background: var(--site-bg); color: var(--site-fg); box-shadow: var(--shadow); border-radius: 2px; padding-block: 14px 20px; overflow: hidden; }
+.panel .top { display: flex; align-items: center; gap: 8px; padding: 0 22px 16px; font-size: 12px; font-weight: 500; color: var(--site-soft); }
+.panel .top .x { font-size: 15px; line-height: 1; color: var(--site-fg); }
+.menu { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.row {
+  display: flex; align-items: center; height: 40px; padding: 0 22px;
+  font-weight: 600; font-size: 15px; letter-spacing: .7px; text-transform: uppercase; white-space: nowrap;
+}
+.grp { position: relative; display: inline-flex; align-items: center; gap: .32em; }
+.emo { display: inline-block; letter-spacing: 0; }
+
+/* --- caption --- */
+.cap { display: grid; gap: 6px; }
+.cap-head { display: flex; align-items: baseline; gap: 10px; }
+.no { font-size: 22px; font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1; min-width: 14px; }
+.cap h2 { font-size: 17px; font-weight: 600; margin: 0; line-height: 1.25; flex: 1; min-width: 0; }
+.cap p { margin: 0; font-size: 14px; color: var(--muted); }
+.meta { font-size: 12px !important; letter-spacing: .03em; }
+.meter { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.meter > span { display: inline-flex; gap: 3px; }
+.meter i { width: 10px; height: 4px; background: var(--line); display: block; }
+.meter i.on { background: var(--accent); }
+.ref .no { color: var(--muted); }
+
+.foot { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; max-width: 78ch; display: grid; gap: 6px; }
+.foot p { margin: 0; }
+.sw { display: inline-block; width: 10px; height: 10px; background: var(--red); vertical-align: -1px; margin-right: 4px; }
+
+/* ================= TEK FİYAT EFEKTLERİ (.tf satırı) ================= */
+
+/* 1 · Kalp atışı: yazı iki kez hafifçe büyüyüp kızarır, sonra dinlenir */
+.tf-beat .tf .t { display: inline-block; transform-origin: 0 50%; animation: tfBeat 2.4s ease-in-out infinite; }
+@keyframes tfBeat {
+  0%, 30%, 100% { transform: scale(1); color: var(--site-fg); }
+  7% { transform: scale(1.08); color: var(--red); }
+  14% { transform: scale(1); }
+  21% { transform: scale(1.08); color: var(--red); }
+}
+
+/* 2 · Dönen jeton: yanında ₺ yazılı kırmızı jeton zıplayıp döner */
+.coin {
+  flex: none; margin-left: 11px; width: 19px; height: 19px; border-radius: 50%;
+  display: inline-grid; place-items: center; font-size: 11px; font-weight: 700; letter-spacing: 0; line-height: 1;
+  background: var(--red); color: var(--on-red); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .28);
+  animation: tfCoin 3s ease-in-out infinite;
+}
+@keyframes tfCoin {
+  0% { transform: perspective(80px) translateY(0) rotateY(0deg); }
+  20% { transform: perspective(80px) translateY(-4px) rotateY(360deg); }
+  40%, 100% { transform: perspective(80px) translateY(0) rotateY(720deg); }
+}
+
+/* 3 · Uçuşan ₺: yazının üstünden küçük ₺ işaretleri yükselip kaybolur */
+.fl {
+  position: absolute; bottom: 100%; font-size: 11px; font-weight: 700; letter-spacing: 0; line-height: 1;
+  color: var(--red); opacity: 0; pointer-events: none;
+  animation: tfFloat 2.7s ease-out infinite;
+}
+.fl.f1 { left: 10%; }
+.fl.f2 { left: 50%; font-size: 9px; animation-delay: .9s; }
+.fl.f3 { left: 86%; animation-delay: 1.8s; }
+@keyframes tfFloat {
+  0% { transform: translateY(8px) rotate(-10deg); opacity: 0; }
+  18%, 55% { opacity: .95; }
+  100% { transform: translateY(-14px) rotate(10deg); opacity: 0; }
+}
+
+/* 4 · Dönen yazı: "Tek Fiyat" ile fiyat yazısı sırayla yer değiştirir */
+.roll { display: inline-block; height: 1.3em; line-height: 1.3em; overflow: hidden; }
+.roll-in { display: flex; flex-direction: column; animation: tfRoll 4.5s cubic-bezier(.65, 0, .35, 1) infinite; }
+.roll-in > span { display: block; height: 1.3em; }
+.roll-in > .fiyat { color: var(--red); }
+@keyframes tfRoll {
+  0%, 38% { transform: translateY(0); }
+  48%, 86% { transform: translateY(-1.3em); }
+  96%, 100% { transform: translateY(-2.6em); }
+}
+
+/* 5 · Fırsat damgası: yanına lastik damga gibi iner, bir süre kalır */
+.stamp {
+  flex: none; margin-left: 13px; padding: 3px 6px 2px; border: 1.5px solid var(--red); border-radius: 3px;
+  color: var(--red); font-size: 9.5px; font-weight: 700; letter-spacing: 1.4px; line-height: 1.3;
+  transform: rotate(-9deg); animation: tfStamp 3.6s ease-out infinite;
+}
+@keyframes tfStamp {
+  0% { transform: rotate(-9deg) scale(2.2); opacity: 0; }
+  7% { transform: rotate(-9deg) scale(.9); opacity: 1; }
+  11% { transform: rotate(-9deg) scale(1.05); }
+  15%, 80% { transform: rotate(-9deg) scale(1); opacity: 1; }
+  92%, 100% { transform: rotate(-9deg) scale(1); opacity: 0; }
+}
+.tf-stamp .tf .grp { animation: tfThud 3.6s ease-out infinite; }
+@keyframes tfThud { 0%, 6%, 12%, 100% { transform: translateY(0); } 8% { transform: translateY(1.5px); } }
+
+/* 6 · Kırmızı perde: kırmızı zemin soldan sağa kaplar, yazı beyaza döner, sonra çekilir */
+.wipe {
+  position: absolute; inset: -5px -9px; padding: 5px 9px; display: flex; align-items: center;
+  background: var(--red); color: var(--on-red); border-radius: 2px; pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  animation: tfWipe 3.4s cubic-bezier(.7, 0, .3, 1) infinite;
+}
+@keyframes tfWipe {
+  0%, 8% { clip-path: inset(0 100% 0 0); }
+  26%, 68% { clip-path: inset(0 0 0 0); }
+  86%, 100% { clip-path: inset(0 0 0 100%); }
+}
+
+/* ============ YENİ GELENLER EFEKTLERİ (.yg satırı, listeden seçilir) ============ */
+.yg .sp, .yg .tag { display: none; }
+.yg .track { display: none; }
+
+/* YG 1 · Canlı alev */
+.yg-flame .yg .emo { transform-origin: 50% 88%; animation: ygFlame 1.6s ease-in-out infinite; }
+@keyframes ygFlame {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); filter: drop-shadow(0 0 0 transparent); }
+  20% { transform: scale(1.1, 1.2) rotate(-5deg); filter: drop-shadow(0 -1px 4px var(--flame-glow)); }
+  40% { transform: scale(.96, 1.03) rotate(4deg); filter: drop-shadow(0 0 1px transparent); }
+  60% { transform: scale(1.07, 1.15) rotate(-3deg); filter: drop-shadow(0 -1px 5px var(--flame-glow)); }
+  80% { transform: scale(.98, 1.02) rotate(2deg); filter: drop-shadow(0 0 1px transparent); }
+}
+
+/* YG 2 · Fosforlu kalem */
+.yg-marker .yg .t { position: relative; isolation: isolate; }
+.yg-marker .yg .t::before {
+  content: ""; position: absolute; z-index: -1; left: -5px; right: -5px; bottom: 1px; height: .62em;
+  background: var(--red-soft); border-radius: 2px; transform: skewX(-8deg);
+  clip-path: inset(0 100% 0 0); animation: ygMarker 3.2s ease-in-out infinite;
+}
+@keyframes ygMarker {
+  0% { clip-path: inset(0 100% 0 0); }
+  24%, 72% { clip-path: inset(0 0 0 0); }
+  92%, 100% { clip-path: inset(0 0 0 100%); }
+}
+
+/* YG 3 · Pırıltı */
+.yg-sparkle .yg .sp {
+  display: block; position: absolute; width: var(--s); height: var(--s); background: var(--red);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  transform: scale(0); opacity: 0; pointer-events: none; animation: ygSpark 2.4s ease-in-out infinite;
+}
+.sp.s1 { --s: 10px; top: -9px; right: -15px; }
+.sp.s2 { --s: 6px; bottom: -6px; left: 34%; animation-delay: .8s !important; }
+.sp.s3 { --s: 7px; top: -6px; left: -12px; animation-delay: 1.6s !important; }
+@keyframes ygSpark {
+  0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  28% { transform: scale(1) rotate(90deg); opacity: 1; }
+  48% { transform: scale(0) rotate(180deg); opacity: 0; }
+}
+
+/* YG 4 · Odak köşeleri */
+.yg-focus .yg .grp::before {
+  content: ""; position: absolute; inset: -6px -10px; pointer-events: none;
+  --c: var(--red); --l: 9px; --w: 2px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) top left / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) top right / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) top right / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--w) var(--l);
+  background-repeat: no-repeat;
+  animation: ygFocus 2.4s ease-in-out infinite;
+}
+@keyframes ygFocus {
+  0% { inset: -14px -20px; opacity: 0; }
+  24%, 76% { inset: -6px -10px; opacity: 1; }
+  100% { inset: -14px -20px; opacity: 0; }
+}
+
+/* YG 5 · Sallanan etiket */
+.yg-tag .yg .tag {
+  position: relative; display: inline-flex; align-items: center; flex: none; margin-left: 14px;
+  height: 19px; padding: 0 8px 0 14px; box-sizing: border-box;
+  font-size: 10px; font-weight: 700; letter-spacing: 1.2px; line-height: 1;
+  color: var(--on-red); background: var(--red);
+  clip-path: polygon(7px 0, 100% 0, 100% 100%, 7px 100%, 0 50%);
+  transform-origin: 6px 50%; animation: ygSwing 2.8s ease-in-out infinite;
+}
+.yg-tag .yg .tag::before {
+  content: ""; position: absolute; left: 5px; top: 50%; width: 4px; height: 4px; margin-top: -2px;
+  border-radius: 50%; background: var(--site-bg);
+}
+@keyframes ygSwing {
+  0%, 62%, 100% { transform: rotate(0deg); }
+  8% { transform: rotate(15deg); }
+  19% { transform: rotate(-10deg); }
+  30% { transform: rotate(6deg); }
+  41% { transform: rotate(-3deg); }
+  51% { transform: rotate(1deg); }
+}
+
+/* YG 6 · Kayan şerit */
+.yg-marquee .yg .row { background: var(--red); color: var(--on-red); padding: 0; overflow: hidden; }
+.yg-marquee .yg .grp { display: none; }
+.yg-marquee .yg .track { display: flex; flex: none; animation: ygMarq 11s linear infinite; will-change: transform; }
+.track > span { padding: 0 13px; }
+.track > .sep { padding: 0; opacity: .7; }
+@keyframes ygMarq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* durdur */
+.durdu .panel *, .durdu .panel *::before, .durdu .panel *::after { animation-play-state: paused !important; }
+</style>
+<style>
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap" lang="tr">
+  <div class="ust">
+    <div>
+      <header class="intro">
+        <p class="eyebrow">shulebags.com · Açılır menü</p>
+        <h1>Tek Fiyat için efekt önerileri</h1>
+        <p class="lead">Her örnekte efekt yalnızca Tek Fiyat satırında; diğer menüler sitedeki gibi kalır. Beğendiğiniz örneğin numarasını söylemeniz yeterli.</p>
+      </header>
+
+      <div class="controls">
+        <div class="field">
+          <label for="ad">Menü adı</label>
+          <input id="ad" type="text" maxlength="22" value="Tek Fiyat" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="fiyat">4. örnekteki fiyat</label>
+          <input id="fiyat" type="text" maxlength="16" value="99,90 TL'den" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="damga">5. örnekteki damga</label>
+          <input id="damga" type="text" maxlength="12" value="Fırsat" autocomplete="off">
+        </div>
+        <div class="field genis">
+          <label for="yg">Yeni Gelenler satırı</label>
+          <select id="yg">
+            <option value="">Bugünkü hali (efektsiz)</option>
+            <option value="yg-flame">1 · Canlı alev</option>
+            <option value="yg-marker">2 · Fosforlu kalem</option>
+            <option value="yg-sparkle">3 · Pırıltı</option>
+            <option value="yg-focus">4 · Odak köşeleri</option>
+            <option value="yg-tag">5 · Sallanan etiket</option>
+            <option value="yg-marquee">6 · Kayan şerit</option>
+          </select>
+        </div>
+        <button class="btn" id="oynat" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span id="oynatYazi">Efektleri durdur</span></button>
+        <p class="hint" id="ipucu">İki menü yan yana durduğu için, Yeni Gelenler'e seçilecek efekti listeden seçerseniz ikisinin birlikte nasıl göründüğünü bütün örneklerde görürsünüz.</p>
+      </div>
+    </div>
+
+    <div id="refYer"></div>
+  </div>
+
+  <section class="grid" id="izgara" aria-label="Tek Fiyat efekt örnekleri"></section>
+
+  <footer class="foot">
+    <p><span class="sw" aria-hidden="true"></span>Renk: Shule kırmızısı (#991a21). Sitede menü kendi yazı tipiyle görünür; buradaki yazı tipi ona yakın bir benzeridir.</p>
+    <p>4. örnekteki fiyat yazısı kampanya fiyatı değiştiğinde güncellenmelidir. Bugün sitedeki Tek Fiyat sayfası 99,90 TL, 199,90 TL ve 299,90 TL'lik ürünleri gösteriyor.</p>
+    <p>Efektlerin hepsi hafif kodla yapılır, sayfa açılış hızını etkilemez. Seçilen örneğin hızı, rengi ve yazısı isteğe göre ayarlanabilir.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var REF = { cls: "tf-none", no: "–", ad: "Şu anki menü", ref: true,
+    acik: "Karşılaştırma için: Tek Fiyat bugün sitede böyle görünüyor.", tempo: "Efekt yok" };
+  var ORNEKLER = [
+    { cls: "tf-beat", no: "1", ad: "Kalp atışı", seviye: 1,
+      acik: "Yazı iki kez hafifçe büyüyüp kızarır, sonra dinlenir. Yanına bir şey eklenmez; en sakin seçenek.", tempo: "2,4 sn'de bir" },
+    { cls: "tf-coin", no: "2", ad: "Dönen jeton", seviye: 2, ek: "coin",
+      acik: "Yanında üzerinde ₺ yazan küçük kırmızı bir jeton; ara ara zıplayıp kendi etrafında döner.", tempo: "3 sn'de bir" },
+    { cls: "tf-float", no: "3", ad: "Uçuşan ₺", seviye: 2, ek: "float",
+      acik: "Yazının üstünden küçük kırmızı ₺ işaretleri sırayla yükselip kaybolur.", tempo: "Sürekli, 2,7 sn'lik döngü" },
+    { cls: "tf-roll", no: "4", ad: "Dönen yazı", seviye: 2, ek: "roll",
+      acik: "“Tek Fiyat” yazısı ara ara aşağı kayıp yerini kırmızı fiyat yazısına bırakır. Fiyatı menüde gösteren tek seçenek.", tempo: "4,5 sn'de bir" },
+    { cls: "tf-stamp", no: "5", ad: "Fırsat damgası", seviye: 3, ek: "stamp",
+      acik: "Yanına lastik damga gibi “Fırsat” basılır, satır hafifçe sarsılır; damga bir süre kalıp silinir.", tempo: "3,6 sn'de bir" },
+    { cls: "tf-wipe", no: "6", ad: "Kırmızı perde", seviye: 3, ek: "wipe",
+      acik: "Yazının üstünü soldan sağa kırmızı bir zemin kaplar, yazı beyaza döner; sonra perde çekilir. En çok dikkat çeken seçenek.", tempo: "3,4 sn'de bir" }
+  ];
+  var SEVIYE = ["", "Az", "Orta", "Yüksek"];
+  var VARSAYILAN = { ad: "Tek Fiyat", fiyat: "99,90 TL'den", damga: "Fırsat" };
+  var DIGER = ["Çok Satanlar", "Spor ve Seyahat Çantası", "Omuz Çantası"];
+  var YG_AD = "Yeni Gelenler";
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function normalSatir(ad) {
+    var li = el("li");
+    li.appendChild(el("span", "row", ad));
+    return li;
+  }
+
+  /* Yeni Gelenler satırı: listeden seçilen efekt için gereken parçaların hepsi burada, CSS hangisinin görüneceğini seçer */
+  function ygSatir() {
+    var li = el("li", "yg");
+    var row = el("span", "row");
+    var grp = el("span", "grp");
+    grp.appendChild(el("span", "t", YG_AD));
+    grp.appendChild(el("span", "emo", "🔥"));
+    ["s1", "s2", "s3"].forEach(function (s) { grp.appendChild(el("span", "sp " + s)); });
+    row.appendChild(grp);
+    row.appendChild(el("span", "tag", "Kış Sezonu"));
+    var track = el("span", "track");
+    for (var i = 0; i < 8; i++) {
+      track.appendChild(el("span", null, YG_AD + " 🔥"));
+      track.appendChild(el("span", "sep", "•"));
+    }
+    row.appendChild(track);
+    li.appendChild(row);
+    return li;
+  }
+
+  function tfSatir(o) {
+    var li = el("li", "tf");
+    var row = el("span", "row");
+    var grp = el("span", "grp");
+    if (o.ek === "roll") {
+      var roll = el("span", "roll");
+      var rin = el("span", "roll-in");
+      rin.appendChild(el("span", "ad"));
+      rin.appendChild(el("span", "fiyat"));
+      rin.appendChild(el("span", "ad"));
+      roll.appendChild(rin);
+      grp.appendChild(roll);
+    } else {
+      grp.appendChild(el("span", "t ad"));
+    }
+    if (o.ek === "float") ["f1", "f2", "f3"].forEach(function (f) { grp.appendChild(el("span", "fl " + f, "₺")); });
+    if (o.ek === "wipe") grp.appendChild(el("span", "wipe ad"));
+    row.appendChild(grp);
+    if (o.ek === "coin") row.appendChild(el("span", "coin", "₺"));
+    if (o.ek === "stamp") row.appendChild(el("span", "stamp"));
+    li.appendChild(row);
+    return li;
+  }
+
+  function kart(o) {
+    var fig = el("figure", "card" + (o.ref ? " ref" : ""));
+    var panel = el("div", "panel " + o.cls + (o.ref ? " ref-panel" : " ornek-panel"));
+    panel.setAttribute("aria-hidden", "true");
+    var top = el("div", "top");
+    top.appendChild(el("span", "x", "✕"));
+    top.appendChild(document.createTextNode("Kapat"));
+    panel.appendChild(top);
+
+    var ul = el("ul", "menu");
+    ul.appendChild(ygSatir());
+    ul.appendChild(tfSatir(o));
+    DIGER.forEach(function (a) { ul.appendChild(normalSatir(a)); });
+    panel.appendChild(ul);
+    fig.appendChild(panel);
+
+    var cap = el("figcaption", "cap");
+    var head = el("div", "cap-head");
+    head.appendChild(el("span", "no", o.no));
+    head.appendChild(el("h2", null, o.ad));
+    if (o.seviye) {
+      var m = el("span", "meter");
+      m.setAttribute("aria-label", "Dikkat çekme: " + SEVIYE[o.seviye]);
+      m.appendChild(document.createTextNode(SEVIYE[o.seviye]));
+      var bars = el("span");
+      bars.setAttribute("aria-hidden", "true");
+      for (var i = 1; i <= 3; i++) bars.appendChild(el("i", i <= o.seviye ? "on" : ""));
+      m.appendChild(bars);
+      head.appendChild(m);
+    }
+    cap.appendChild(head);
+    cap.appendChild(el("p", null, o.acik));
+    cap.appendChild(el("p", "meta", o.tempo));
+    fig.appendChild(cap);
+    return fig;
+  }
+
+  document.getElementById("refYer").appendChild(kart(REF));
+  var izgara = document.getElementById("izgara");
+  ORNEKLER.forEach(function (o) { izgara.appendChild(kart(o)); });
+
+  var kok = document.documentElement;
+  var g = {
+    ad: document.getElementById("ad"),
+    fiyat: document.getElementById("fiyat"),
+    damga: document.getElementById("damga"),
+    yg: document.getElementById("yg")
+  };
+  var YG_SINIFLAR = Array.prototype.map.call(g.yg.options, function (op) { return op.value; }).filter(Boolean);
+
+  try {
+    var kayit = JSON.parse(localStorage.getItem("shuleTekFiyat") || "null");
+    if (kayit) {
+      ["ad", "fiyat", "damga"].forEach(function (k) { if (typeof kayit[k] === "string") g[k].value = kayit[k]; });
+      if (typeof kayit.yg === "string" && (kayit.yg === "" || YG_SINIFLAR.indexOf(kayit.yg) > -1)) g.yg.value = kayit.yg;
+    }
+  } catch (e) {}
+
+  function deger(k) { return g[k].value.trim() || VARSAYILAN[k]; }
+
+  function guncelle() {
+    var ad = deger("ad");
+    document.querySelectorAll(".tf .ad").forEach(function (s) { s.textContent = ad; });
+    document.querySelectorAll(".tf .fiyat").forEach(function (s) { s.textContent = deger("fiyat"); });
+    document.querySelectorAll(".tf .stamp").forEach(function (s) { s.textContent = deger("damga"); });
+    var yg = g.yg.value;
+    document.querySelectorAll(".ornek-panel").forEach(function (p) {
+      YG_SINIFLAR.forEach(function (c) { p.classList.remove(c); });
+      if (yg) p.classList.add(yg);
+    });
+    try {
+      localStorage.setItem("shuleTekFiyat", JSON.stringify({ ad: g.ad.value, fiyat: g.fiyat.value, damga: g.damga.value, yg: yg }));
+    } catch (e) {}
+  }
+  [g.ad, g.fiyat, g.damga].forEach(function (i) { i.addEventListener("input", guncelle); });
+  g.yg.addEventListener("change", guncelle);
+  guncelle();
+
+  var btn = document.getElementById("oynat");
+  var btnYazi = document.getElementById("oynatYazi");
+  function durum(durdu) {
+    kok.classList.toggle("durdu", durdu);
+    btn.setAttribute("aria-pressed", durdu ? "true" : "false");
+    btnYazi.textContent = durdu ? "Efektleri oynat" : "Efektleri durdur";
+  }
+  btn.addEventListener("click", function () { durum(!kok.classList.contains("durdu")); });
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    durum(true);
+    document.getElementById("ipucu").textContent = "Cihazınızda hareket azaltma açık. Efektleri görmek için “Efektleri oynat”a dokunun.";
+  }
+})();
+</script>
+</body>
+</html>
