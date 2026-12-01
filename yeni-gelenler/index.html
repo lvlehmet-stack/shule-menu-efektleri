@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Yeni Gelenler Menü Efektleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Düzen: üstte başlık + kontroller, yanında sitedeki bugünkü menü (karşılaştırma); altında 6 örnek, sitenin açılır menüsünü taklit eden beyaz panellerde. */
+:root {
+  /* sunum sayfası */
+  --bg: #f2efee;
+  --fg: #1b1718;
+  --muted: #6b6264;
+  --line: #d9d2d1;
+  --accent: #991a21;
+  --field: #ffffff;
+  /* site paneli: iki temada da sitedeki gibi beyaz kalır */
+  --red: #991a21;
+  --red-soft: rgba(153, 26, 33, .17);
+  --on-red: #ffffff;
+  --site-bg: #ffffff;
+  --site-fg: #0a0909;
+  --site-soft: #5f5a5b;
+  --flame-glow: rgba(255, 106, 0, .55);
+  --shadow: 0 1px 2px rgba(20, 10, 12, .06), 0 14px 32px -18px rgba(20, 10, 12, .28);
+  --f-ui: "Work Sans", "Helvetica Neue", Arial, sans-serif, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji";
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151213; --fg: #eee8e8; --muted: #a69d9e; --line: #322b2c; --accent: #e2666d; --field: #1e1a1b;
+    --shadow: 0 0 0 1px #2a2425, 0 14px 32px -18px rgba(0, 0, 0, .7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151213; --fg: #eee8e8; --muted: #a69d9e; --line: #322b2c; --accent: #e2666d; --field: #1e1a1b;
+  --shadow: 0 0 0 1px #2a2425, 0 14px 32px -18px rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--fg); font-family: var(--f-ui); font-size: 15px; line-height: 1.5; }
+
+.wrap {
+  max-width: 1200px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 56px;
+}
+
+/* --- üst bölüm --- */
+.ust { display: grid; gap: 28px; }
+@media (min-width: 900px) { .ust { grid-template-columns: minmax(0, 1fr) 330px; align-items: end; gap: 40px; } }
+.intro { display: grid; gap: 10px; max-width: 62ch; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.12; font-weight: 500; letter-spacing: -.012em; margin: 0; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); font-size: 16px; }
+
+/* --- kontroller --- */
+.controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 14px; margin-top: 22px; }
+.field { display: grid; gap: 5px; flex: 1 1 180px; max-width: 240px; }
+.field label, .check-lbl { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.field input[type="text"] {
+  font: 500 15px/1.2 var(--f-ui); color: var(--fg); background: var(--field);
+  border: 1px solid var(--line); border-radius: 3px; padding: 11px 12px; width: 100%; box-sizing: border-box;
+}
+.check {
+  display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--field); border-radius: 3px; padding: 10px 12px;
+  font: 500 15px/1.2 var(--f-ui); color: var(--fg);
+}
+.check input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
+.btn {
+  font: 600 13px/1 var(--f-ui); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--fg); background: transparent; border: 1px solid var(--fg); border-radius: 3px;
+  padding: 13px 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 9px;
+}
+.btn .ico { width: 10px; height: 10px; display: inline-block; border-left: 3px solid currentColor; border-right: 3px solid currentColor; box-sizing: border-box; }
+.durdu .btn .ico { border-left: 10px solid currentColor; border-right: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; width: 0; height: 0; }
+.field input:focus-visible, .btn:focus-visible, .check:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hint { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--muted); }
+
+/* --- ızgara --- */
+.grid { display: grid; grid-template-columns: 1fr; gap: 34px 24px; margin-top: 40px; }
+@media (min-width: 680px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.card { margin: 0; display: grid; gap: 14px; align-content: start; min-width: 0; }
+
+/* --- sitenin menü paneli --- */
+.panel { background: var(--site-bg); color: var(--site-fg); box-shadow: var(--shadow); border-radius: 2px; padding-block: 14px 20px; overflow: hidden; }
+.panel .top { display: flex; align-items: center; gap: 8px; padding: 0 22px 16px; font-size: 12px; font-weight: 500; color: var(--site-soft); }
+.panel .top .x { font-size: 15px; line-height: 1; color: var(--site-fg); }
+.menu { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.row {
+  display: flex; align-items: center; height: 40px; padding: 0 22px;
+  font-weight: 600; font-size: 15px; letter-spacing: .7px; text-transform: uppercase; white-space: nowrap;
+}
+.grp { position: relative; display: inline-flex; align-items: center; gap: .32em; }
+.emo { display: inline-block; letter-spacing: 0; }
+.emo-kapali .grp .emo:not(.sabit) { display: none; }
+
+/* --- caption --- */
+.cap { display: grid; gap: 6px; }
+.cap-head { display: flex; align-items: baseline; gap: 10px; }
+.no { font-size: 22px; font-weight: 500; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1; min-width: 14px; }
+.cap h2 { font-size: 17px; font-weight: 600; margin: 0; line-height: 1.25; flex: 1; min-width: 0; }
+.cap p { margin: 0; font-size: 14px; color: var(--muted); }
+.meta { font-size: 12px !important; letter-spacing: .03em; }
+.meter { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.meter > span { display: inline-flex; gap: 3px; }
+.meter i { width: 10px; height: 4px; background: var(--line); display: block; }
+.meter i.on { background: var(--accent); }
+.ref .no { color: var(--muted); }
+
+.foot { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; max-width: 78ch; display: grid; gap: 6px; }
+.foot p { margin: 0; }
+.sw { display: inline-block; width: 10px; height: 10px; background: var(--red); vertical-align: -1px; margin-right: 4px; }
+
+/* ================= EFEKTLER (yalnız .yeni satır) ================= */
+
+/* 1 · Canlı alev: 🔥 alev gibi titrer, hafif parlar */
+.fx-flame .yeni .emo { display: inline-block !important; transform-origin: 50% 88%; animation: fxFlame 1.6s ease-in-out infinite; }
+@keyframes fxFlame {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); filter: drop-shadow(0 0 0 transparent); }
+  20% { transform: scale(1.1, 1.2) rotate(-5deg); filter: drop-shadow(0 -1px 4px var(--flame-glow)); }
+  40% { transform: scale(.96, 1.03) rotate(4deg); filter: drop-shadow(0 0 1px transparent); }
+  60% { transform: scale(1.07, 1.15) rotate(-3deg); filter: drop-shadow(0 -1px 5px var(--flame-glow)); }
+  80% { transform: scale(.98, 1.02) rotate(2deg); filter: drop-shadow(0 0 1px transparent); }
+}
+
+/* 2 · Fosforlu kalem: yazının altından açık kırmızı vurgu geçer */
+.fx-marker .yeni .t { position: relative; isolation: isolate; }
+.fx-marker .yeni .t::before {
+  content: ""; position: absolute; z-index: -1; left: -5px; right: -5px; bottom: 1px; height: .62em;
+  background: var(--red-soft); border-radius: 2px; transform: skewX(-8deg);
+  clip-path: inset(0 100% 0 0);
+  animation: fxMarker 3.2s ease-in-out infinite;
+}
+@keyframes fxMarker {
+  0% { clip-path: inset(0 100% 0 0); }
+  24%, 72% { clip-path: inset(0 0 0 0); }
+  92%, 100% { clip-path: inset(0 0 0 100%); }
+}
+
+/* 3 · Pırıltı: çevrede küçük yıldızlar sırayla parlar */
+.sp {
+  position: absolute; width: var(--s); height: var(--s); background: var(--red);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  transform: scale(0); opacity: 0; pointer-events: none;
+  animation: fxSpark 2.4s ease-in-out infinite;
+}
+.sp.s1 { --s: 10px; top: -9px; right: -15px; }
+.sp.s2 { --s: 6px; bottom: -6px; left: 34%; animation-delay: .8s; }
+.sp.s3 { --s: 7px; top: -6px; left: -12px; animation-delay: 1.6s; }
+@keyframes fxSpark {
+  0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  28% { transform: scale(1) rotate(90deg); opacity: 1; }
+  48% { transform: scale(0) rotate(180deg); opacity: 0; }
+}
+
+/* 4 · Odak köşeleri: dört köşe çizgisi gelip oturur, sonra açılır */
+.fx-focus .yeni .grp::before {
+  content: ""; position: absolute; inset: -6px -10px; pointer-events: none;
+  --c: var(--red); --l: 9px; --w: 2px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) top left / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) top right / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) top right / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--w) var(--l),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) var(--w),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--w) var(--l);
+  background-repeat: no-repeat;
+  animation: fxFocus 2.4s ease-in-out infinite;
+}
+@keyframes fxFocus {
+  0% { inset: -14px -20px; opacity: 0; }
+  24%, 76% { inset: -6px -10px; opacity: 1; }
+  100% { inset: -14px -20px; opacity: 0; }
+}
+
+/* 5 · Sallanan etiket: askıdaki fiyat etiketi gibi sallanır */
+.tag {
+  position: relative; display: inline-flex; align-items: center; flex: none; margin-left: 14px;
+  height: 19px; padding: 0 8px 0 14px; box-sizing: border-box;
+  font-size: 10px; font-weight: 700; letter-spacing: 1.2px; line-height: 1;
+  color: var(--on-red); background: var(--red);
+  clip-path: polygon(7px 0, 100% 0, 100% 100%, 7px 100%, 0 50%);
+  transform-origin: 6px 50%;
+  animation: fxSwing 2.8s ease-in-out infinite;
+}
+.tag::before {
+  content: ""; position: absolute; left: 5px; top: 50%; width: 4px; height: 4px; margin-top: -2px;
+  border-radius: 50%; background: var(--site-bg);
+}
+@keyframes fxSwing {
+  0%, 62%, 100% { transform: rotate(0deg); }
+  8% { transform: rotate(15deg); }
+  19% { transform: rotate(-10deg); }
+  30% { transform: rotate(6deg); }
+  41% { transform: rotate(-3deg); }
+  51% { transform: rotate(1deg); }
+}
+
+/* 6 · Kayan şerit: satır kırmızı banda döner, yazı sağdan sola akar */
+.fx-marquee .yeni .row { background: var(--red); color: var(--on-red); padding: 0; overflow: hidden; }
+.track { display: flex; flex: none; animation: fxMarq 11s linear infinite; will-change: transform; }
+.track > span { padding: 0 13px; }
+.track > .sep { padding: 0; opacity: .7; }
+@keyframes fxMarq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* durdur */
+.durdu .panel *, .durdu .panel *::before, .durdu .panel *::after { animation-play-state: paused !important; }
+</style>
+<style>
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap" lang="tr">
+  <div class="ust">
+    <div>
+      <header class="intro">
+        <p class="eyebrow">shulebags.com · Açılır menü</p>
+        <h1>Yeni Gelenler için efekt önerileri</h1>
+        <p class="lead">Her örnekte efekt yalnızca Yeni Gelenler satırında; diğer menüler sitedeki gibi kalır. Beğendiğiniz örneğin numarasını söylemeniz yeterli.</p>
+      </header>
+
+      <div class="controls">
+        <div class="field">
+          <label for="ad">Menü adı</label>
+          <input id="ad" type="text" maxlength="22" value="Yeni Gelenler" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="etiket">5. örnekteki etiket</label>
+          <input id="etiket" type="text" maxlength="14" value="Kış Sezonu" autocomplete="off">
+        </div>
+        <label class="check" for="emoji"><input id="emoji" type="checkbox" checked>🔥 göster</label>
+        <button class="btn" id="oynat" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span id="oynatYazi">Efektleri durdur</span></button>
+        <p class="hint" id="ipucu">Menü adını değiştirirseniz bütün örneklerde güncellenir. 🔥 kutusunu kapatırsanız emojisiz halini görürsünüz (1. örnek emojinin kendisi olduğu için onda kalır).</p>
+      </div>
+    </div>
+
+    <div id="refYer"></div>
+  </div>
+
+  <section class="grid" id="izgara" aria-label="Yeni Gelenler efekt örnekleri"></section>
+
+  <footer class="foot">
+    <p><span class="sw" aria-hidden="true"></span>Renk: Shule kırmızısı (#991a21). Sitede menü kendi yazı tipiyle görünür; buradaki yazı tipi ona yakın bir benzeridir.</p>
+    <p>Efektlerin hepsi hafif kodla yapılır, sayfa açılış hızını etkilemez. Seçilen örneğin hızı, rengi ve yazısı isteğe göre ayarlanabilir.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var REF = { cls: "fx-none", no: "–", ad: "Şu anki menü", ref: true,
+    acik: "Karşılaştırma için: Yeni Gelenler bugün sitede böyle görünüyor.", tempo: "Efekt yok" };
+  var ORNEKLER = [
+    { cls: "fx-flame", no: "1", ad: "Canlı alev", seviye: 1,
+      acik: "Yazının yanındaki 🔥 gerçek alev gibi titrer ve hafifçe parlar. Yazı aynı kalır; en sakin seçenek.", tempo: "Sürekli, 1,6 sn'lik döngü" },
+    { cls: "fx-marker", no: "2", ad: "Fosforlu kalem", seviye: 2,
+      acik: "Yazının altından soldan sağa açık kırmızı bir fosforlu kalem geçer, biraz bekler, sonra silinir.", tempo: "3,2 sn'de bir" },
+    { cls: "fx-sparkle", no: "3", ad: "Pırıltı", seviye: 2, ek: "sparkle",
+      acik: "Yazının çevresinde küçük kırmızı yıldızlar sırayla parlayıp söner. Yeni sezon havası verir.", tempo: "Sürekli, 2,4 sn'lik döngü" },
+    { cls: "fx-focus", no: "4", ad: "Odak köşeleri", seviye: 2,
+      acik: "Dört köşeye kırmızı çizgiler gelip oturur, sonra açılır; fotoğraf makinesinin netlemesi gibi.", tempo: "2,4 sn'de bir" },
+    { cls: "fx-tag", no: "5", ad: "Sallanan etiket", seviye: 3, ek: "tag",
+      acik: "Yanında askıdaki fiyat etiketi gibi küçük kırmızı bir etiket; ara ara sallanır. Etiket yazısı değiştirilebilir.", tempo: "2,8 sn'de bir" },
+    { cls: "fx-marquee", no: "6", ad: "Kayan şerit", seviye: 3, marquee: true,
+      acik: "Satır kırmızı bir banda dönüşür, yazı sağdan sola sürekli akar. En çok dikkat çeken seçenek.", tempo: "Sürekli akış" }
+  ];
+  var SEVIYE = ["", "Az", "Orta", "Yüksek"];
+  var VARSAYILAN_AD = "Yeni Gelenler";
+  var VARSAYILAN_ETIKET = "Kış Sezonu";
+  var DIGER = ["Tek Fiyat", "Çok Satanlar", "Spor ve Seyahat Çantası", "Omuz Çantası"];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function normalSatir(ad) {
+    var li = el("li");
+    li.appendChild(el("span", "row", ad));
+    return li;
+  }
+
+  function yeniSatir(o) {
+    var li = el("li", o.ref ? "" : "yeni");
+    var row = el("span", "row");
+    if (o.marquee) {
+      row.appendChild(el("span", "track"));
+    } else {
+      var grp = el("span", "grp");
+      grp.appendChild(el("span", "t"));
+      grp.appendChild(el("span", "emo" + (o.ref ? " sabit" : ""), "🔥"));
+      if (o.ek === "sparkle") ["s1", "s2", "s3"].forEach(function (s) { grp.appendChild(el("span", "sp " + s)); });
+      row.appendChild(grp);
+      if (o.ek === "tag") row.appendChild(el("span", "tag"));
+    }
+    li.appendChild(row);
+    return li;
+  }
+
+  function kart(o) {
+    var fig = el("figure", "card" + (o.ref ? " ref" : ""));
+    var panel = el("div", "panel " + o.cls);
+    panel.setAttribute("aria-hidden", "true");
+    var top = el("div", "top");
+    top.appendChild(el("span", "x", "✕"));
+    top.appendChild(document.createTextNode("Kapat"));
+    panel.appendChild(top);
+
+    var ul = el("ul", "menu");
+    ul.appendChild(yeniSatir(o));
+    DIGER.forEach(function (a) { ul.appendChild(normalSatir(a)); });
+    panel.appendChild(ul);
+    fig.appendChild(panel);
+
+    var cap = el("figcaption", "cap");
+    var head = el("div", "cap-head");
+    head.appendChild(el("span", "no", o.no));
+    head.appendChild(el("h2", null, o.ad));
+    if (o.seviye) {
+      var m = el("span", "meter");
+      m.setAttribute("aria-label", "Dikkat çekme: " + SEVIYE[o.seviye]);
+      m.appendChild(document.createTextNode(SEVIYE[o.seviye]));
+      var bars = el("span");
+      bars.setAttribute("aria-hidden", "true");
+      for (var i = 1; i <= 3; i++) bars.appendChild(el("i", i <= o.seviye ? "on" : ""));
+      m.appendChild(bars);
+      head.appendChild(m);
+    }
+    cap.appendChild(head);
+    cap.appendChild(el("p", null, o.acik));
+    cap.appendChild(el("p", "meta", o.tempo));
+    fig.appendChild(cap);
+    return fig;
+  }
+
+  document.getElementById("refYer").appendChild(kart(REF));
+  var izgara = document.getElementById("izgara");
+  ORNEKLER.forEach(function (o) { izgara.appendChild(kart(o)); });
+
+  var kok = document.documentElement;
+  var adG = document.getElementById("ad");
+  var etiketG = document.getElementById("etiket");
+  var emojiG = document.getElementById("emoji");
+
+  try {
+    var kayit = JSON.parse(localStorage.getItem("shuleYeniGelenler") || "null");
+    if (kayit) {
+      if (typeof kayit.ad === "string") adG.value = kayit.ad;
+      if (typeof kayit.etiket === "string") etiketG.value = kayit.etiket;
+      if (typeof kayit.emoji === "boolean") emojiG.checked = kayit.emoji;
+    }
+  } catch (e) {}
+
+  function guncelle() {
+    var ad = adG.value.trim() || VARSAYILAN_AD;
+    var etiket = etiketG.value.trim() || VARSAYILAN_ETIKET;
+    var emoji = emojiG.checked;
+    kok.classList.toggle("emo-kapali", !emoji);
+
+    document.querySelectorAll(".t").forEach(function (t) { t.textContent = ad; });
+    document.querySelectorAll(".tag").forEach(function (t) { t.textContent = etiket; });
+    document.querySelectorAll(".track").forEach(function (tr) {
+      tr.textContent = "";
+      var metin = ad + (emoji ? " 🔥" : "");
+      for (var i = 0; i < 8; i++) {
+        tr.appendChild(el("span", null, metin));
+        tr.appendChild(el("span", "sep", "•"));
+      }
+    });
+    try { localStorage.setItem("shuleYeniGelenler", JSON.stringify({ ad: adG.value, etiket: etiketG.value, emoji: emoji })); } catch (e) {}
+  }
+  [adG, etiketG].forEach(function (g) { g.addEventListener("input", guncelle); });
+  emojiG.addEventListener("change", guncelle);
+  guncelle();
+
+  var btn = document.getElementById("oynat");
+  var btnYazi = document.getElementById("oynatYazi");
+  function durum(durdu) {
+    kok.classList.toggle("durdu", durdu);
+    btn.setAttribute("aria-pressed", durdu ? "true" : "false");
+    btnYazi.textContent = durdu ? "Efektleri oynat" : "Efektleri durdur";
+  }
+  btn.addEventListener("click", function () { durum(!kok.classList.contains("durdu")); });
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    durum(true);
+    document.getElementById("ipucu").textContent = "Cihazınızda hareket azaltma açık. Efektleri görmek için “Efektleri oynat”a dokunun.";
+  }
+})();
+</script>
+</body>
+</html>
