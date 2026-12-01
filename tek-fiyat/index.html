@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap">
 <style>
-/* Düzen: üstte başlık + kontroller, yanında sitedeki bugünkü menü; altında Tek Fiyat için 6 örnek. Yeni Gelenler satırına listeden seçilen efekt uygulanır, iki satır birlikte görülür. */
+/* Düzen: üstte başlık + kontroller, yanında sitedeki bugünkü menü; altında Tek Fiyat için 5 örnek. Yeni Gelenler satırına listeden seçilen efekt uygulanır, iki satır birlikte görülür. */
 :root {
   /* sunum sayfası */
   --bg: #f2efee;
@@ -153,18 +153,7 @@ h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.12; font-weight: 500; let
   100% { transform: translateY(-14px) rotate(10deg); opacity: 0; }
 }
 
-/* 4 · Dönen yazı: "Tek Fiyat" ile fiyat yazısı sırayla yer değiştirir */
-.roll { display: inline-block; height: 1.3em; line-height: 1.3em; overflow: hidden; }
-.roll-in { display: flex; flex-direction: column; animation: tfRoll 4.5s cubic-bezier(.65, 0, .35, 1) infinite; }
-.roll-in > span { display: block; height: 1.3em; }
-.roll-in > .fiyat { color: var(--red); }
-@keyframes tfRoll {
-  0%, 38% { transform: translateY(0); }
-  48%, 86% { transform: translateY(-1.3em); }
-  96%, 100% { transform: translateY(-2.6em); }
-}
-
-/* 5 · Fırsat damgası: yanına lastik damga gibi iner, bir süre kalır */
+/* 4 · Fırsat damgası: yanına lastik damga gibi iner, bir süre kalır */
 .stamp {
   flex: none; margin-left: 13px; padding: 3px 6px 2px; border: 1.5px solid var(--red); border-radius: 3px;
   color: var(--red); font-size: 9.5px; font-weight: 700; letter-spacing: 1.4px; line-height: 1.3;
@@ -180,7 +169,7 @@ h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.12; font-weight: 500; let
 .tf-stamp .tf .grp { animation: tfThud 3.6s ease-out infinite; }
 @keyframes tfThud { 0%, 6%, 12%, 100% { transform: translateY(0); } 8% { transform: translateY(1.5px); } }
 
-/* 6 · Kırmızı perde: kırmızı zemin soldan sağa kaplar, yazı beyaza döner, sonra çekilir */
+/* 5 · Kırmızı perde: kırmızı zemin soldan sağa kaplar, yazı beyaza döner, sonra çekilir */
 .wipe {
   position: absolute; inset: -5px -9px; padding: 5px 9px; display: flex; align-items: center;
   background: var(--red); color: var(--on-red); border-radius: 2px; pointer-events: none;
@@ -314,11 +303,7 @@ img { max-width: 100%; }
           <input id="ad" type="text" maxlength="22" value="Tek Fiyat" autocomplete="off">
         </div>
         <div class="field">
-          <label for="fiyat">4. örnekteki fiyat</label>
-          <input id="fiyat" type="text" maxlength="16" value="99,90 TL'den" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="damga">5. örnekteki damga</label>
+          <label for="damga">4. örnekteki damga</label>
           <input id="damga" type="text" maxlength="12" value="Fırsat" autocomplete="off">
         </div>
         <div class="field genis">
@@ -345,7 +330,6 @@ img { max-width: 100%; }
 
   <footer class="foot">
     <p><span class="sw" aria-hidden="true"></span>Renk: Shule kırmızısı (#991a21). Sitede menü kendi yazı tipiyle görünür; buradaki yazı tipi ona yakın bir benzeridir.</p>
-    <p>4. örnekteki fiyat yazısı kampanya fiyatı değiştiğinde güncellenmelidir. Bugün sitedeki Tek Fiyat sayfası 99,90 TL, 199,90 TL ve 299,90 TL'lik ürünleri gösteriyor.</p>
     <p>Efektlerin hepsi hafif kodla yapılır, sayfa açılış hızını etkilemez. Seçilen örneğin hızı, rengi ve yazısı isteğe göre ayarlanabilir.</p>
   </footer>
 </div>
@@ -361,15 +345,13 @@ img { max-width: 100%; }
       acik: "Yanında üzerinde ₺ yazan küçük kırmızı bir jeton; ara ara zıplayıp kendi etrafında döner.", tempo: "3 sn'de bir" },
     { cls: "tf-float", no: "3", ad: "Uçuşan ₺", seviye: 2, ek: "float",
       acik: "Yazının üstünden küçük kırmızı ₺ işaretleri sırayla yükselip kaybolur.", tempo: "Sürekli, 2,7 sn'lik döngü" },
-    { cls: "tf-roll", no: "4", ad: "Dönen yazı", seviye: 2, ek: "roll",
-      acik: "“Tek Fiyat” yazısı ara ara aşağı kayıp yerini kırmızı fiyat yazısına bırakır. Fiyatı menüde gösteren tek seçenek.", tempo: "4,5 sn'de bir" },
-    { cls: "tf-stamp", no: "5", ad: "Fırsat damgası", seviye: 3, ek: "stamp",
+    { cls: "tf-stamp", no: "4", ad: "Fırsat damgası", seviye: 3, ek: "stamp",
       acik: "Yanına lastik damga gibi “Fırsat” basılır, satır hafifçe sarsılır; damga bir süre kalıp silinir.", tempo: "3,6 sn'de bir" },
-    { cls: "tf-wipe", no: "6", ad: "Kırmızı perde", seviye: 3, ek: "wipe",
+    { cls: "tf-wipe", no: "5", ad: "Kırmızı perde", seviye: 3, ek: "wipe",
       acik: "Yazının üstünü soldan sağa kırmızı bir zemin kaplar, yazı beyaza döner; sonra perde çekilir. En çok dikkat çeken seçenek.", tempo: "3,4 sn'de bir" }
   ];
   var SEVIYE = ["", "Az", "Orta", "Yüksek"];
-  var VARSAYILAN = { ad: "Tek Fiyat", fiyat: "99,90 TL'den", damga: "Fırsat" };
+  var VARSAYILAN = { ad: "Tek Fiyat", damga: "Fırsat" };
   var DIGER = ["Çok Satanlar", "Spor ve Seyahat Çantası", "Omuz Çantası"];
   var YG_AD = "Yeni Gelenler";
 
@@ -410,17 +392,7 @@ img { max-width: 100%; }
     var li = el("li", "tf");
     var row = el("span", "row");
     var grp = el("span", "grp");
-    if (o.ek === "roll") {
-      var roll = el("span", "roll");
-      var rin = el("span", "roll-in");
-      rin.appendChild(el("span", "ad"));
-      rin.appendChild(el("span", "fiyat"));
-      rin.appendChild(el("span", "ad"));
-      roll.appendChild(rin);
-      grp.appendChild(roll);
-    } else {
-      grp.appendChild(el("span", "t ad"));
-    }
+    grp.appendChild(el("span", "t ad"));
     if (o.ek === "float") ["f1", "f2", "f3"].forEach(function (f) { grp.appendChild(el("span", "fl " + f, "₺")); });
     if (o.ek === "wipe") grp.appendChild(el("span", "wipe ad"));
     row.appendChild(grp);
@@ -474,7 +446,6 @@ img { max-width: 100%; }
   var kok = document.documentElement;
   var g = {
     ad: document.getElementById("ad"),
-    fiyat: document.getElementById("fiyat"),
     damga: document.getElementById("damga"),
     yg: document.getElementById("yg")
   };
@@ -483,7 +454,7 @@ img { max-width: 100%; }
   try {
     var kayit = JSON.parse(localStorage.getItem("shuleTekFiyat") || "null");
     if (kayit) {
-      ["ad", "fiyat", "damga"].forEach(function (k) { if (typeof kayit[k] === "string") g[k].value = kayit[k]; });
+      ["ad", "damga"].forEach(function (k) { if (typeof kayit[k] === "string") g[k].value = kayit[k]; });
       if (typeof kayit.yg === "string" && (kayit.yg === "" || YG_SINIFLAR.indexOf(kayit.yg) > -1)) g.yg.value = kayit.yg;
     }
   } catch (e) {}
@@ -493,7 +464,6 @@ img { max-width: 100%; }
   function guncelle() {
     var ad = deger("ad");
     document.querySelectorAll(".tf .ad").forEach(function (s) { s.textContent = ad; });
-    document.querySelectorAll(".tf .fiyat").forEach(function (s) { s.textContent = deger("fiyat"); });
     document.querySelectorAll(".tf .stamp").forEach(function (s) { s.textContent = deger("damga"); });
     var yg = g.yg.value;
     document.querySelectorAll(".ornek-panel").forEach(function (p) {
@@ -501,10 +471,10 @@ img { max-width: 100%; }
       if (yg) p.classList.add(yg);
     });
     try {
-      localStorage.setItem("shuleTekFiyat", JSON.stringify({ ad: g.ad.value, fiyat: g.fiyat.value, damga: g.damga.value, yg: yg }));
+      localStorage.setItem("shuleTekFiyat", JSON.stringify({ ad: g.ad.value, damga: g.damga.value, yg: yg }));
     } catch (e) {}
   }
-  [g.ad, g.fiyat, g.damga].forEach(function (i) { i.addEventListener("input", guncelle); });
+  [g.ad, g.damga].forEach(function (i) { i.addEventListener("input", guncelle); });
   g.yg.addEventListener("change", guncelle);
   guncelle();
 
