@@ -182,9 +182,25 @@ h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.12; font-weight: 500; let
   86%, 100% { clip-path: inset(0 0 0 100%); }
 }
 
-/* 6 · Fiyatlar yanında: Tek Fiyat'ın yanında kırmızı, biraz küçük üç fiyat; hareket yok */
-.tf-price .tf .grp { align-items: baseline; }
-.prices { flex: none; margin-left: 10px; font-size: .72em; font-weight: 600; letter-spacing: .3px; color: var(--red); }
+/* 6 · Takla atan fiyat: kırmızı zeminli tek kutu; beyaz fiyat takla atıp sıradakine döner (üç yüzlü prizma, 7,2 sn'de tam tur) */
+.flip { --h: 22px; flex: none; display: inline-block; height: var(--h); margin-left: 6px; perspective: 260px; animation: tfHop 2.4s ease-in-out infinite; }
+.flip-in { display: grid; height: 100%; transform-style: preserve-3d; animation: tfFlip 7.2s infinite; }
+.yuz {
+  grid-area: 1 / 1; display: grid; place-items: center; height: var(--h); padding: 0 9px; box-sizing: border-box;
+  font-size: 12px; font-weight: 700; letter-spacing: .3px; line-height: 1; font-variant-numeric: tabular-nums;
+  background: var(--red); color: var(--on-red); border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .32);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.yuz.y1 { transform: rotateX(0deg) translateZ(calc(var(--h) * .2887)); }
+.yuz.y2 { transform: rotateX(120deg) translateZ(calc(var(--h) * .2887)); }
+.yuz.y3 { transform: rotateX(240deg) translateZ(calc(var(--h) * .2887)); }
+@keyframes tfFlip {
+  0%, 24% { transform: translateZ(-6.35px) rotateX(0deg); animation-timing-function: cubic-bezier(.45, 0, .25, 1.3); }
+  33.33%, 57.33% { transform: translateZ(-6.35px) rotateX(-120deg); animation-timing-function: cubic-bezier(.45, 0, .25, 1.3); }
+  66.66%, 90.66% { transform: translateZ(-6.35px) rotateX(-240deg); animation-timing-function: cubic-bezier(.45, 0, .25, 1.3); }
+  100% { transform: translateZ(-6.35px) rotateX(-360deg); }
+}
+@keyframes tfHop { 0%, 72%, 100% { transform: translateY(0); } 85% { transform: translateY(-4px); } }
 
 /* ============ YENİ GELENLER EFEKTLERİ (.yg satırı, listeden seçilir) ============ */
 .yg .sp, .yg .tag { display: none; }
@@ -338,7 +354,7 @@ img { max-width: 100%; }
 
   <footer class="foot">
     <p><span class="sw" aria-hidden="true"></span>Renk: Shule kırmızısı (#991a21). Sitede menü kendi yazı tipiyle görünür; buradaki yazı tipi ona yakın bir benzeridir.</p>
-    <p>6. örnek sitedeki gerçek menüde ölçüldü: fiyatlar 360 px genişliğindeki telefonda da Tek Fiyat'la aynı satıra sığıyor.</p>
+    <p>6. örnekteki fiyat kutusu 360 px genişliğindeki telefonda da Tek Fiyat'la aynı satıra sığar. Kampanya fiyatı değişirse kutudaki fiyatlar da güncellenmelidir.</p>
     <p>Efektlerin hepsi hafif kodla yapılır, sayfa açılış hızını etkilemez. Seçilen örneğin hızı, rengi ve yazısı isteğe göre ayarlanabilir.</p>
   </footer>
 </div>
@@ -358,8 +374,8 @@ img { max-width: 100%; }
       acik: "Yanına lastik damga gibi “Fırsat” basılır, satır hafifçe sarsılır; damga bir süre kalıp silinir.", tempo: "3,6 sn'de bir" },
     { cls: "tf-wipe", no: "5", ad: "Kırmızı perde", seviye: 3, ek: "wipe",
       acik: "Yazının üstünü soldan sağa kırmızı bir zemin kaplar, yazı beyaza döner; sonra perde çekilir. En çok dikkat çeken seçenek.", tempo: "3,4 sn'de bir" },
-    { cls: "tf-price", no: "6", ad: "Fiyatlar yanında", seviye: 2, ek: "price",
-      acik: "Tek Fiyat'ın yanında kırmızı, biraz küçük yazıyla kampanyanın üç fiyatı. Hareket yok; istenirse yukarıdaki efektlerden biriyle birlikte de kullanılabilir.", tempo: "Sabit, hareketsiz" }
+    { cls: "tf-flip", no: "6", ad: "Takla atan fiyat", seviye: 3, ek: "flip",
+      acik: "Tek Fiyat'ın yanında Shule kırmızısı zeminli, beyaz yazılı tek bir kutu. Kutudaki fiyat takla atarak sırayla diğer fiyatlara döner, sonra başa gelir.", tempo: "Her fiyat 2,4 sn'de bir değişir" }
   ];
   var SEVIYE = ["", "Az", "Orta", "Yüksek"];
   var VARSAYILAN = { ad: "Tek Fiyat", damga: "Fırsat", fiyatlar: "99,90 TL · 199,90 TL · 299,90 TL" };
@@ -406,7 +422,13 @@ img { max-width: 100%; }
     grp.appendChild(el("span", "t ad"));
     if (o.ek === "float") ["f1", "f2", "f3"].forEach(function (f) { grp.appendChild(el("span", "fl " + f, "₺")); });
     if (o.ek === "wipe") grp.appendChild(el("span", "wipe ad"));
-    if (o.ek === "price") grp.appendChild(el("span", "prices"));
+    if (o.ek === "flip") {
+      var kutu = el("span", "flip");
+      var ic = el("span", "flip-in");
+      ["y1", "y2", "y3"].forEach(function (y) { ic.appendChild(el("span", "yuz " + y)); });
+      kutu.appendChild(ic);
+      grp.appendChild(kutu);
+    }
     row.appendChild(grp);
     if (o.ek === "coin") row.appendChild(el("span", "coin", "₺"));
     if (o.ek === "stamp") row.appendChild(el("span", "stamp"));
@@ -478,7 +500,12 @@ img { max-width: 100%; }
     var ad = deger("ad");
     document.querySelectorAll(".tf .ad").forEach(function (s) { s.textContent = ad; });
     document.querySelectorAll(".tf .stamp").forEach(function (s) { s.textContent = deger("damga"); });
-    document.querySelectorAll(".tf .prices").forEach(function (s) { s.textContent = deger("fiyatlar"); });
+    /* kutudaki üç fiyat "·" ya da "/" ile ayrılır; eksik olan varsayılandan tamamlanır */
+    var ayir = function (m) { return m.split(/[·\/]/).map(function (f) { return f.trim(); }).filter(Boolean); };
+    var fiyatlar = ayir(deger("fiyatlar")), yedek = ayir(VARSAYILAN.fiyatlar);
+    document.querySelectorAll(".tf .flip-in").forEach(function (ic) {
+      Array.prototype.forEach.call(ic.children, function (y, i) { y.textContent = fiyatlar[i] || yedek[i]; });
+    });
     var yg = g.yg.value;
     document.querySelectorAll(".ornek-panel").forEach(function (p) {
       YG_SINIFLAR.forEach(function (c) { p.classList.remove(c); });
