@@ -13,7 +13,7 @@
 :root {
   color-scheme: dark;
   --bg: #0f0d0e; --fg: #f2eded; --muted: #a89fa0; --line: #2e2829; --accent: #e0525a; --field: #1a1718;
-  --red: #991a21; --black: #0a0909; --on: #ffffff;
+  --red: #991a21; --black: #0a0909; --navy: #00264B; --on: #ffffff;
   --site-bg: #ffffff; --site-fg: #0a0909; --site-soft: #5f5a5b; --red-soft: rgba(153, 26, 33, .17);
   --ac: var(--red);
   --tup: #4a1c1f; --core: #ffe3e4;
@@ -82,6 +82,8 @@ h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; letter-spacing: -.0
 .no { font-size: 24px; font-weight: 500; color: var(--accent); line-height: 1; min-width: 16px; }
 .ref .no { color: var(--muted); }
 .cap h2 { font-size: 18px; font-weight: 600; margin: 0; line-height: 1.25; flex: 1; }
+.secildi { align-self: center; font-size: 13px; font-weight: 600; line-height: 1; color: var(--on); background: var(--navy); padding: 5px 9px; border-radius: 11px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .28); white-space: nowrap; }
+.card.secili .panel { box-shadow: 0 0 0 2px var(--navy), 0 0 0 3px rgba(255, 255, 255, .22), 0 18px 40px -20px rgba(0, 0, 0, .85); }
 .cap p { margin: 0; font-size: 15px; color: var(--muted); }
 .cap .meta { font-size: 13px; }
 .meter { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); white-space: nowrap; }
@@ -150,10 +152,9 @@ h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; letter-spacing: -.0
 /* 4 · Geri sayım: kampanya bitişine kalan süre, saniye saniye */
 .sayac {
   flex: none; display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; height: 21px; padding: 0 9px 0 8px; border-radius: 11px;
-  background: var(--ac); color: var(--on); font-size: 11.5px; font-weight: 700; letter-spacing: .6px; line-height: 1; font-variant-numeric: tabular-nums;
+  background: var(--navy); color: var(--on); font-size: 11.5px; font-weight: 700; letter-spacing: .6px; line-height: 1; font-variant-numeric: tabular-nums;
 }
 .nokta { width: 6px; height: 6px; border-radius: 50%; background: #ffffff; animation: gfNokta 1s ease-in-out infinite; }
-.renk-siyah .nokta { background: #e3343d; }
 @keyframes gfNokta { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .25; transform: scale(.7); } }
 
 /* 5 · Neon tabela: siyah tabelada neon yanar, ara ara titreyip söner */
@@ -176,7 +177,7 @@ h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; letter-spacing: -.0
     <header class="intro">
       <p class="site">shulebags.com açılır menü</p>
       <h1>Gece Fırsatı için efekt önerileri</h1>
-      <p class="lead">Menüye eklenecek <b>Gece Fırsatı</b> satırı için beş örnek. Bu menüdeki ürünlerde sepette <b>GECE10</b> koduyla ekstra %10 indirim var. Yeni Gelenler ve Tek Fiyat sitedeki efektleriyle duruyor; beğendiğiniz örneğin numarasını söylemeniz yeterli.</p>
+      <p class="lead">Menüye eklenecek <b>Gece Fırsatı</b> satırı için beş örnek. Bu menüdeki ürünlerde sepette <b>GECE10</b> koduyla ekstra %10 indirim var. Yeni Gelenler ve Tek Fiyat sitedeki efektleriyle duruyor. Beğenilen <b>4. örneğin</b> (Geri sayım) sayaç zemini istenen lacivert <b>#00264B</b> ile güncellendi.</p>
     </header>
 
     <div class="controls">
@@ -195,14 +196,14 @@ h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; letter-spacing: -.0
       <div class="field"><label for="canli">Yeni Gelenler ve Tek Fiyat</label>
         <select id="canli"><option value="canli">Sitedeki gibi efektli</option><option value="sade">Efektsiz</option></select></div>
       <button class="btn" id="oynat" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span id="oynatYazi">Efektleri durdur</span></button>
-      <p class="hint" id="ipucu">Vurgu rengini değiştirince bütün örnekler kırmızı ya da siyah görünür; neon tabelada siyah seçilince beyaz neon olur.</p>
+      <p class="hint" id="ipucu">Vurgu rengi 1, 2, 3 ve 5. örnekleri kırmızı ya da siyah yapar; 4. örnekteki sayaç her durumda lacivert (#00264B) kalır.</p>
     </div>
   </div>
 
   <section class="grid" id="izgara" aria-label="Gece Fırsatı efekt örnekleri"></section>
 
   <footer class="foot">
-    <p><span class="sw" style="background:#991a21"></span>Shule kırmızısı (#991a21) <span class="sw" style="background:#0a0909;margin-left:10px"></span>siyah (#0a0909). Sitede menü kendi yazı tipiyle görünür; buradaki ona yakın bir benzeridir.</p>
+    <p><span class="sw" style="background:#991a21"></span>Shule kırmızısı (#991a21) <span class="sw" style="background:#0a0909;margin-left:10px"></span>siyah (#0a0909) <span class="sw" style="background:#00264B;margin-left:10px"></span>lacivert (#00264B, 4. örnekteki sayaç). Sitede menü kendi yazı tipiyle görünür; buradaki ona yakın bir benzeridir.</p>
     <p>4. örnekteki sayaç gerçek saate göre işler ve her gece bitiş saatine kadar geri sayar. Kampanya saatle sınırlı değilse diğer örnekler daha uygun olur.</p>
     <p>Yanındaki kupon ve sayaç etiketleri 360 px genişliğindeki telefonda da Gece Fırsatı ile aynı satıra sığar.</p>
     <p>Efektlerin hepsi hafif kodla yapılır, sayfa açılış hızını etkilemez. Seçilen örneğin hızı, rengi ve yazısı isteğe göre ayarlanabilir.</p>
@@ -216,7 +217,7 @@ h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; letter-spacing: -.0
     { cls: "gf-ay", no: "1", ad: "Hilal", seviye: 1, ek: "ay", acik: "Yazının yanında küçük bir ay; dolunaydan hilale döner, hafifçe sallanır, sonra yeniden dolar. Gece temasını sakin bir şekilde anlatır.", tempo: "4,8 sn'de bir" },
     { cls: "gf-ky", no: "2", ad: "Kayan yıldız", seviye: 2, ek: "ky", acik: "Yazının üzerinden kuyruklu küçük bir yıldız kayıp kaybolur. Yazının kendisi değişmez, yanına bir şey eklenmez.", tempo: "4 sn'de bir" },
     { cls: "gf-kupon", no: "3", ad: "Kupon kodu", seviye: 2, ek: "kupon", acik: "Yanında kupon biçiminde bir etiket: %10 ve GECE10 kodu harf harf yazılıp silinir. Müşteri kodu daha menüdeyken öğrenir.", tempo: "4,2 sn'lik döngü" },
-    { cls: "gf-sayac", no: "4", ad: "Geri sayım", seviye: 3, ek: "sayac", acik: "Yanında kampanyanın bitişine kalan süreyi gösteren canlı sayaç; saniye saniye azalır. Acele ettirir.", tempo: "Saniyede bir" },
+    { cls: "gf-sayac", no: "4", ad: "Geri sayım", seviye: 3, ek: "sayac", secili: true, acik: "Yanında kampanyanın bitişine kalan süreyi gösteren lacivert (#00264B) zeminli canlı sayaç; saniye saniye azalır. Acele ettirir.", tempo: "Saniyede bir" },
     { cls: "gf-neon", no: "5", ad: "Neon tabela", seviye: 3, ek: "neon", acik: "Yazı küçük siyah bir tabelada neon gibi yanar; ara ara titreyip söner, yeniden yanar. En çok dikkat çeken seçenek.", tempo: "5 sn'de bir titrer" }
   ];
   const SEVIYE = ["", "Az", "Orta", "Yüksek"];
@@ -255,7 +256,7 @@ h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; letter-spacing: -.0
     li.append(row); return li;
   }
   function kart(o) {
-    const fig = el("figure", "card" + (o.ref ? " ref" : ""));
+    const fig = el("figure", "card" + (o.ref ? " ref" : "") + (o.secili ? " secili" : ""));
     const panel = el("div", "panel " + o.cls);
     panel.setAttribute("aria-hidden", "true");
     const top = el("div", "top"); top.append(el("span", "x", "✕"), document.createTextNode("Kapat"));
@@ -267,6 +268,7 @@ h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; letter-spacing: -.0
 
     const cap = el("figcaption", "cap"), head = el("div", "cap-head");
     head.append(el("span", "no", o.no), el("h2", null, o.ad));
+    if (o.secili) head.append(el("span", "secildi", "Beğenilen"));
     if (o.seviye) {
       const m = el("span", "meter"), bars = el("span");
       m.setAttribute("aria-label", "Dikkat çekme: " + SEVIYE[o.seviye]);
