@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gece Fırsatı Menü Efektleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Düzen: üstte başlık + ayarlar, altında Gece Fırsatı için 5 örnek ve efektsiz hali. Vurgu rengi kırmızı/siyah seçilebilir; Yeni Gelenler ve Tek Fiyat sitedeki efektleriyle durur. */
+:root {
+  color-scheme: dark;
+  --bg: #0f0d0e; --fg: #f2eded; --muted: #a89fa0; --line: #2e2829; --accent: #e0525a; --field: #1a1718;
+  --red: #991a21; --black: #0a0909; --on: #ffffff;
+  --site-bg: #ffffff; --site-fg: #0a0909; --site-soft: #5f5a5b; --red-soft: rgba(153, 26, 33, .17);
+  --ac: var(--red);
+  --tup: #4a1c1f; --core: #ffe3e4;
+  --glow: 0 0 1px #fff, 0 0 4px #ff4a53, 0 0 9px #e0242e, 0 0 16px #991a21;
+  --shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 18px 40px -20px rgba(0, 0, 0, .85);
+  --f-ui: "Work Sans", "Helvetica Neue", Arial, sans-serif, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji";
+  --f-kod: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+:root.renk-siyah {
+  --ac: var(--black);
+  --tup: #3a3838; --core: #ffffff;
+  --glow: 0 0 4px rgba(255, 255, 255, .95), 0 0 9px rgba(255, 255, 255, .6), 0 0 16px rgba(255, 255, 255, .35);
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--f-ui); overflow-x: clip; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 36px max(16px, env(safe-area-inset-right, 0px)) 56px max(16px, env(safe-area-inset-left, 0px)); }
+
+.ust { display: grid; gap: 26px; }
+@media (min-width: 960px) { .ust { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: end; } }
+.intro { display: grid; gap: 12px; max-width: 60ch; }
+.site { margin: 0; font-size: 14px; color: var(--muted); }
+h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.05; letter-spacing: -.02em; font-weight: 500; margin: 0; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); font-size: 16px; }
+.lead b { color: var(--fg); font-weight: 600; }
+
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 14px; align-items: end; }
+.field { display: grid; gap: 6px; border: 0; margin: 0; padding: 0; }
+.field label, .field legend { font-size: 13px; font-weight: 500; color: var(--muted); padding: 0; }
+.field input[type="text"], .field input[type="time"], .field select {
+  font: 500 16px/1.2 var(--f-ui); color: var(--fg); background: var(--field);
+  border: 1px solid var(--line); border-radius: 3px; padding: 11px 12px; width: 100%; min-height: 44px;
+}
+.seg { display: flex; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: var(--field); }
+.seg label { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; cursor: pointer; color: var(--fg); font-size: 15px; font-weight: 500; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg label:has(input:checked) { background: #2a2526; box-shadow: inset 0 -2px 0 var(--accent); }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+.seg i { width: 12px; height: 12px; border-radius: 50%; display: block; box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); }
+.btn {
+  font: 600 15px/1 var(--f-ui); color: var(--fg); background: transparent; border: 1px solid var(--fg); border-radius: 3px;
+  min-height: 44px; padding: 0 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+}
+.btn:hover { background: rgba(255, 255, 255, .06); }
+.btn .ico { width: 10px; height: 10px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
+.durdu .btn .ico { width: 0; height: 0; border-left: 10px solid currentColor; border-right: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.field input:focus-visible, .field select:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hint { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: 1fr; gap: 36px 26px; margin-top: 44px; }
+@media (min-width: 680px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.card { margin: 0; display: grid; gap: 14px; align-content: start; }
+
+/* sitenin açılır menü paneli: iki renk seçiminde de sitedeki gibi beyaz */
+.panel { background: var(--site-bg); color: var(--site-fg); box-shadow: var(--shadow); border-radius: 2px; padding-block: 14px 20px; overflow: hidden; }
+.panel .top { display: flex; align-items: center; gap: 8px; padding: 0 22px 16px; font-size: 13px; font-weight: 500; color: var(--site-soft); }
+.panel .top .x { font-size: 15px; line-height: 1; color: var(--site-fg); }
+.menu { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; align-items: center; height: 40px; padding: 0 22px; font-weight: 600; font-size: 15px; letter-spacing: .7px; text-transform: uppercase; white-space: nowrap; }
+.grp { position: relative; display: inline-flex; align-items: center; gap: .32em; }
+.emo { letter-spacing: 0; }
+.outlet { color: var(--red); }
+
+.cap { display: grid; gap: 6px; }
+.cap-head { display: flex; align-items: baseline; gap: 10px; }
+.no { font-size: 24px; font-weight: 500; color: var(--accent); line-height: 1; min-width: 16px; }
+.ref .no { color: var(--muted); }
+.cap h2 { font-size: 18px; font-weight: 600; margin: 0; line-height: 1.25; flex: 1; }
+.cap p { margin: 0; font-size: 15px; color: var(--muted); }
+.cap .meta { font-size: 13px; }
+.meter { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.meter > span { display: inline-flex; gap: 3px; }
+.meter i { width: 10px; height: 4px; background: var(--line); display: block; }
+.meter i.on { background: var(--accent); }
+
+.foot { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; max-width: 80ch; display: grid; gap: 8px; }
+.foot p { margin: 0; }
+.sw { display: inline-block; width: 11px; height: 11px; vertical-align: -1px; margin-right: 5px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .3); }
+
+/* ===== sitede bugün canlı olan efektler (Yeni Gelenler + Tek Fiyat) ===== */
+.yg-marker .yg .t { position: relative; isolation: isolate; }
+.yg-marker .yg .t::before {
+  content: ""; position: absolute; z-index: -1; left: -5px; right: -5px; bottom: 1px; height: .62em;
+  background: var(--red-soft); border-radius: 2px; transform: skewX(-8deg);
+  clip-path: inset(0 100% 0 0); animation: ygMarker 3.2s ease-in-out infinite;
+}
+@keyframes ygMarker { 0% { clip-path: inset(0 100% 0 0); } 24%, 72% { clip-path: inset(0 0 0 0); } 92%, 100% { clip-path: inset(0 0 0 100%); } }
+.tf .wipe { display: none; }
+.tf-wipe .tf .wipe {
+  position: absolute; inset: -5px -9px; padding: 5px 9px; display: flex; align-items: center;
+  background: var(--red); color: var(--on); border-radius: 2px; pointer-events: none;
+  clip-path: inset(0 100% 0 0); animation: tfWipe 3.4s cubic-bezier(.7, 0, .3, 1) infinite;
+}
+@keyframes tfWipe { 0%, 8% { clip-path: inset(0 100% 0 0); } 26%, 68% { clip-path: inset(0 0 0 0); } 86%, 100% { clip-path: inset(0 0 0 100%); } }
+
+/* ===== GECE FIRSATI ÖRNEKLERİ (.gf satırı) ===== */
+
+/* 1 · Hilal: yanında küçük ay; dolunaydan hilale döner, sallanır, yeniden dolar */
+.ay { flex: none; position: relative; overflow: hidden; margin-left: 11px; width: 15px; height: 15px; border-radius: 50%; background: var(--ac); animation: gfSalla 4.8s ease-in-out infinite; }
+.ay::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--site-bg); transform: translate(118%, -8%); animation: gfEvre 4.8s ease-in-out infinite; }
+@keyframes gfEvre { 0%, 12% { transform: translate(118%, -8%); } 40%, 74% { transform: translate(36%, -14%); } 100% { transform: translate(118%, -8%); } }
+@keyframes gfSalla { 0%, 36%, 100% { transform: rotate(0deg); } 48% { transform: rotate(-16deg); } 60% { transform: rotate(9deg); } 72% { transform: rotate(0deg); } }
+
+/* 2 · Kayan yıldız: yazının üzerinden kuyruklu yıldız kayar */
+.ky {
+  position: absolute; left: -34px; top: -9px; width: 46px; height: 2px; border-radius: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--ac)); opacity: 0; transform: rotate(8deg); transform-origin: 100% 50%;
+  animation: gfKay 4s ease-in infinite;
+}
+.ky::after {
+  content: ""; position: absolute; right: -4px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; background: var(--ac);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+@keyframes gfKay {
+  0% { left: -34px; top: -9px; opacity: 0; }
+  6% { opacity: 1; }
+  24% { opacity: 1; }
+  34%, 100% { left: calc(100% + 24px); top: 17px; opacity: 0; }
+}
+
+/* 3 · Kupon kodu: kupon biçimli etiket, kod harf harf yazılıp silinir */
+.kupon {
+  flex: none; position: relative; display: inline-flex; align-items: center; gap: 7px; margin-left: 12px; height: 21px; padding: 0 10px;
+  background: var(--ac); color: var(--on); font-size: 11px; font-weight: 700; letter-spacing: .5px; line-height: 1;
+  -webkit-mask: radial-gradient(circle 3.5px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 3.5px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 3.5px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 3.5px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
+}
+.kesik { width: 0; height: 13px; border-left: 1px dashed rgba(255, 255, 255, .65); }
+.kod { display: block; overflow: hidden; font-family: var(--f-kod); font-size: 11.5px; letter-spacing: .5px; width: calc(var(--n) * (1ch + .5px)); animation: gfYaz 4.2s steps(var(--n), end) infinite; }
+.imlec { width: 1.5px; height: 12px; margin-left: -5px; background: var(--on); animation: gfImlec .7s steps(1) infinite; }
+@keyframes gfYaz { 0% { width: 0; } 36%, 80% { width: calc(var(--n) * (1ch + .5px)); } 94%, 100% { width: 0; } }
+@keyframes gfImlec { 50% { opacity: 0; } }
+
+/* 4 · Geri sayım: kampanya bitişine kalan süre, saniye saniye */
+.sayac {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; height: 21px; padding: 0 9px 0 8px; border-radius: 11px;
+  background: var(--ac); color: var(--on); font-size: 11.5px; font-weight: 700; letter-spacing: .6px; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.nokta { width: 6px; height: 6px; border-radius: 50%; background: #ffffff; animation: gfNokta 1s ease-in-out infinite; }
+.renk-siyah .nokta { background: #e3343d; }
+@keyframes gfNokta { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .25; transform: scale(.7); } }
+
+/* 5 · Neon tabela: siyah tabelada neon yanar, ara ara titreyip söner */
+.gf .lit { display: none; }
+.gf-neon .gf .grp { display: inline-grid; margin-left: -11px; padding: 5px 11px 4px; border-radius: 3px; background: var(--black); box-shadow: inset 0 0 12px rgba(0, 0, 0, .9); }
+.gf-neon .gf .t, .gf-neon .gf .lit { grid-area: 1 / 1; }
+.gf-neon .gf .t { color: var(--tup); }
+.gf-neon .gf .lit { display: block; color: var(--core); text-shadow: var(--glow); animation: gfNeon 5s steps(1, end) infinite; }
+@keyframes gfNeon {
+  0%, 58% { opacity: 1; } 59% { opacity: .15; } 60% { opacity: 1; } 62% { opacity: .1; } 63% { opacity: .9; }
+  65% { opacity: 0; } 71% { opacity: .6; } 72%, 100% { opacity: 1; }
+}
+
+.durdu .panel *, .durdu .panel *::before, .durdu .panel *::after { animation-play-state: paused !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ust">
+    <header class="intro">
+      <p class="site">shulebags.com açılır menü</p>
+      <h1>Gece Fırsatı için efekt önerileri</h1>
+      <p class="lead">Menüye eklenecek <b>Gece Fırsatı</b> satırı için beş örnek. Bu menüdeki ürünlerde sepette <b>GECE10</b> koduyla ekstra %10 indirim var. Yeni Gelenler ve Tek Fiyat sitedeki efektleriyle duruyor; beğendiğiniz örneğin numarasını söylemeniz yeterli.</p>
+    </header>
+
+    <div class="controls">
+      <div class="field"><label for="ad">Menü adı</label><input id="ad" type="text" maxlength="22" value="Gece Fırsatı" autocomplete="off"></div>
+      <div class="field"><label for="kodGir">Kupon kodu (3. örnek)</label><input id="kodGir" type="text" maxlength="12" value="GECE10" autocomplete="off"></div>
+      <div class="field"><label for="bitis">Bitiş saati (4. örnek)</label><input id="bitis" type="time" value="09:00"></div>
+      <fieldset class="field">
+        <legend>Vurgu rengi</legend>
+        <div class="seg">
+          <label><input type="radio" name="renk" id="renkK" value="kirmizi" checked><i style="background:#991a21"></i>Kırmızı</label>
+          <label><input type="radio" name="renk" id="renkS" value="siyah"><i style="background:#0a0909"></i>Siyah</label>
+        </div>
+      </fieldset>
+      <div class="field"><label for="yer">Menüdeki yeri</label>
+        <select id="yer"><option value="alt">Tek Fiyat'ın altında</option><option value="ust">En üstte</option></select></div>
+      <div class="field"><label for="canli">Yeni Gelenler ve Tek Fiyat</label>
+        <select id="canli"><option value="canli">Sitedeki gibi efektli</option><option value="sade">Efektsiz</option></select></div>
+      <button class="btn" id="oynat" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span id="oynatYazi">Efektleri durdur</span></button>
+      <p class="hint" id="ipucu">Vurgu rengini değiştirince bütün örnekler kırmızı ya da siyah görünür; neon tabelada siyah seçilince beyaz neon olur.</p>
+    </div>
+  </div>
+
+  <section class="grid" id="izgara" aria-label="Gece Fırsatı efekt örnekleri"></section>
+
+  <footer class="foot">
+    <p><span class="sw" style="background:#991a21"></span>Shule kırmızısı (#991a21) <span class="sw" style="background:#0a0909;margin-left:10px"></span>siyah (#0a0909). Sitede menü kendi yazı tipiyle görünür; buradaki ona yakın bir benzeridir.</p>
+    <p>4. örnekteki sayaç gerçek saate göre işler ve her gece bitiş saatine kadar geri sayar. Kampanya saatle sınırlı değilse diğer örnekler daha uygun olur.</p>
+    <p>Yanındaki kupon ve sayaç etiketleri 360 px genişliğindeki telefonda da Gece Fırsatı ile aynı satıra sığar.</p>
+    <p>Efektlerin hepsi hafif kodla yapılır, sayfa açılış hızını etkilemez. Seçilen örneğin hızı, rengi ve yazısı isteğe göre ayarlanabilir.</p>
+  </footer>
+</div>
+
+<script>
+{
+  const ORNEKLER = [
+    { cls: "gf-yok", no: "0", ad: "Efektsiz", ref: true, acik: "Karşılaştırma için: Gece Fırsatı efekt olmadan menüde böyle durur.", tempo: "Efekt yok" },
+    { cls: "gf-ay", no: "1", ad: "Hilal", seviye: 1, ek: "ay", acik: "Yazının yanında küçük bir ay; dolunaydan hilale döner, hafifçe sallanır, sonra yeniden dolar. Gece temasını sakin bir şekilde anlatır.", tempo: "4,8 sn'de bir" },
+    { cls: "gf-ky", no: "2", ad: "Kayan yıldız", seviye: 2, ek: "ky", acik: "Yazının üzerinden kuyruklu küçük bir yıldız kayıp kaybolur. Yazının kendisi değişmez, yanına bir şey eklenmez.", tempo: "4 sn'de bir" },
+    { cls: "gf-kupon", no: "3", ad: "Kupon kodu", seviye: 2, ek: "kupon", acik: "Yanında kupon biçiminde bir etiket: %10 ve GECE10 kodu harf harf yazılıp silinir. Müşteri kodu daha menüdeyken öğrenir.", tempo: "4,2 sn'lik döngü" },
+    { cls: "gf-sayac", no: "4", ad: "Geri sayım", seviye: 3, ek: "sayac", acik: "Yanında kampanyanın bitişine kalan süreyi gösteren canlı sayaç; saniye saniye azalır. Acele ettirir.", tempo: "Saniyede bir" },
+    { cls: "gf-neon", no: "5", ad: "Neon tabela", seviye: 3, ek: "neon", acik: "Yazı küçük siyah bir tabelada neon gibi yanar; ara ara titreyip söner, yeniden yanar. En çok dikkat çeken seçenek.", tempo: "5 sn'de bir titrer" }
+  ];
+  const SEVIYE = ["", "Az", "Orta", "Yüksek"];
+  const DIGER = ["Çok Satanlar", "Spor ve Seyahat Çantası", "Omuz Çantası"];
+  const VARS = { ad: "Gece Fırsatı", kod: "GECE10", bitis: "09:00" };
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  function ygSatir() {
+    const li = el("li", "yg"), row = el("span", "row"), grp = el("span", "grp");
+    grp.append(el("span", "t", "Yeni Gelenler"), el("span", "emo", "🔥"));
+    row.append(grp); li.append(row); return li;
+  }
+  function tfSatir() {
+    const li = el("li", "tf"), row = el("span", "row"), grp = el("span", "grp");
+    grp.append(el("span", "t", "Tek Fiyat"), el("span", "wipe", "Tek Fiyat"));
+    row.append(grp); li.append(row); return li;
+  }
+  function gfSatir(o) {
+    const li = el("li", "gf"), row = el("span", "row"), grp = el("span", "grp");
+    grp.append(el("span", "t ad"));
+    if (o.ek === "neon") grp.append(el("span", "lit ad"));
+    if (o.ek === "ky") grp.append(el("span", "ky"));
+    row.append(grp);
+    if (o.ek === "ay") row.append(el("span", "ay"));
+    if (o.ek === "kupon") {
+      const k = el("span", "kupon");
+      k.append(el("span", null, "%10"), el("span", "kesik"), el("span", "kod"), el("span", "imlec"));
+      row.append(k);
+    }
+    if (o.ek === "sayac") {
+      const s = el("span", "sayac");
+      s.append(el("span", "nokta"), el("span", "sure", "00:00:00"));
+      row.append(s);
+    }
+    li.append(row); return li;
+  }
+  function kart(o) {
+    const fig = el("figure", "card" + (o.ref ? " ref" : ""));
+    const panel = el("div", "panel " + o.cls);
+    panel.setAttribute("aria-hidden", "true");
+    const top = el("div", "top"); top.append(el("span", "x", "✕"), document.createTextNode("Kapat"));
+    const ul = el("ul", "menu");
+    ul.append(ygSatir(), tfSatir(), gfSatir(o));
+    DIGER.forEach(a => { const li = el("li"); li.append(el("span", "row", a)); ul.append(li); });
+    const out = el("li"); out.append(el("span", "row outlet", "Outlet")); ul.append(out);
+    panel.append(top, ul); fig.append(panel);
+
+    const cap = el("figcaption", "cap"), head = el("div", "cap-head");
+    head.append(el("span", "no", o.no), el("h2", null, o.ad));
+    if (o.seviye) {
+      const m = el("span", "meter"), bars = el("span");
+      m.setAttribute("aria-label", "Dikkat çekme: " + SEVIYE[o.seviye]);
+      m.append(document.createTextNode(SEVIYE[o.seviye]));
+      bars.setAttribute("aria-hidden", "true");
+      for (let i = 1; i <= 3; i++) bars.append(el("i", i <= o.seviye ? "on" : ""));
+      m.append(bars); head.append(m);
+    }
+    cap.append(head, el("p", null, o.acik), el("p", "meta", o.tempo));
+    fig.append(cap); return fig;
+  }
+
+  const izgara = document.getElementById("izgara");
+  ORNEKLER.forEach(o => izgara.append(kart(o)));
+
+  const kok = document.documentElement;
+  const g = { ad: document.getElementById("ad"), kod: document.getElementById("kodGir"), bitis: document.getElementById("bitis"),
+    yer: document.getElementById("yer"), canli: document.getElementById("canli") };
+  const renkler = document.querySelectorAll('input[name="renk"]');
+
+  try {
+    const k = JSON.parse(localStorage.getItem("shuleGeceFirsati") || "null");
+    if (k) {
+      ["ad", "kod", "bitis"].forEach(x => { if (typeof k[x] === "string") g[x].value = k[x]; });
+      if (k.yer === "ust" || k.yer === "alt") g.yer.value = k.yer;
+      if (k.canli === "canli" || k.canli === "sade") g.canli.value = k.canli;
+      if (k.renk === "siyah") document.getElementById("renkS").checked = true;
+    }
+  } catch (e) {}
+
+  const deger = x => g[x].value.trim() || VARS[x];
+  const secilenRenk = () => (document.getElementById("renkS").checked ? "siyah" : "kirmizi");
+
+  function sayacGuncelle() {
+    if (kok.classList.contains("durdu")) return;
+    const p = (deger("bitis").match(/^(\d{1,2}):(\d{2})/) || [0, 9, 0]);
+    const simdi = new Date(), son = new Date(simdi);
+    son.setHours(+p[1], +p[2], 0, 0);
+    if (son <= simdi) son.setDate(son.getDate() + 1);
+    let s = Math.floor((son - simdi) / 1000);
+    const iki = n => String(n).padStart(2, "0");
+    const metin = iki(Math.floor(s / 3600)) + ":" + iki(Math.floor(s / 60) % 60) + ":" + iki(s % 60);
+    document.querySelectorAll(".sure").forEach(e => { e.textContent = metin; });
+  }
+
+  function guncelle() {
+    const ad = deger("ad"), kod = deger("kod").toLocaleUpperCase("tr");
+    document.querySelectorAll(".gf .ad").forEach(s => { s.textContent = ad; });
+    document.querySelectorAll(".kod").forEach(s => { s.textContent = kod; s.style.setProperty("--n", kod.length); });
+    kok.classList.toggle("renk-siyah", secilenRenk() === "siyah");
+    document.querySelectorAll(".panel").forEach(p => {
+      const canli = g.canli.value === "canli";
+      p.classList.toggle("yg-marker", canli); p.classList.toggle("tf-wipe", canli);
+      const ul = p.querySelector(".menu"), gf = ul.querySelector(".gf");
+      if (g.yer.value === "ust") ul.prepend(gf); else ul.querySelector(".tf").after(gf);
+    });
+    sayacGuncelle();
+    try {
+      localStorage.setItem("shuleGeceFirsati", JSON.stringify({ ad: g.ad.value, kod: g.kod.value, bitis: g.bitis.value, yer: g.yer.value, canli: g.canli.value, renk: secilenRenk() }));
+    } catch (e) {}
+  }
+  [g.ad, g.kod, g.bitis].forEach(i => i.addEventListener("input", guncelle));
+  [g.yer, g.canli, g.bitis].forEach(i => i.addEventListener("change", guncelle));
+  renkler.forEach(r => r.addEventListener("change", guncelle));
+  guncelle();
+  const saat = setInterval(sayacGuncelle, 1000);
+
+  const btn = document.getElementById("oynat"), btnYazi = document.getElementById("oynatYazi");
+  function durum(durdu) {
+    kok.classList.toggle("durdu", durdu);
+    btn.setAttribute("aria-pressed", durdu ? "true" : "false");
+    btnYazi.textContent = durdu ? "Efektleri oynat" : "Efektleri durdur";
+    if (!durdu) sayacGuncelle();
+  }
+  btn.addEventListener("click", () => durum(!kok.classList.contains("durdu")));
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    durum(true);
+    document.getElementById("ipucu").textContent = "Cihazınızda hareket azaltma açık. Efektleri görmek için “Efektleri oynat”a dokunun.";
+  }
+}
+</script>
+</body>
+</html>
